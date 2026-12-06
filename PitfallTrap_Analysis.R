@@ -7,35 +7,6 @@ library(readxl)
 library(ggplot2)
 library(vegan)
 
-# long dataset with hedgerow metrics
-long_pitfall <- read_excel("~/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Code/Chapter 2/Invertebrates_2024/Invertebrates_2024/pitfall_hedge_data.csv")
-
-#### Build farm x location x LTU matrix ####
-# Asks which taxa are where, as opposed to how many
-# One row per sample, one column per LTU, counts in cells
-
-habitat_types <- c("Native", "NonNative", "Field", "Fence")
-
-build_matrix <- function(long_pitfall) {
-  farm_list <- unique(na.omit(long_pitfall$farm))
-  scaffold <- expand_grid(farm = farm_list, habitat_type = habitat_types)
-  
-  counts <- long_pitfall %>%
-    filter(!is.na(LTU)) %>%
-    group_by(farm, habitat_type, LTU) %>%
-    summarise(abundance = sum(abundance, na.rm = TRUE), .groups = "drop") %>%
-    pivot_wider(names_from = LTU, values_from = abundance, values_fill = 0)
-  
-  scaffold %>%
-    left_join(counts, by = c("farm", "habitat_type")) %>%
-    mutate(across(-c(farm, habitat_type), ~ replace_na(.x, 0)))
-}
-
-pitfall_matrix <- build_matrix(pitfall_hedge_data)
-
-# save as csv
-# Export the dataset as a csv for backup
-#cd "/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Code/Chapter 2/Invertebrates_2024/Invertebrates_2024"write.csv(pitfall_matrix, "~/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Code/Chapter 2/Invertebrates_2024/Invertebrates_2024/pitfall_matrix.csv")
 
 
 
