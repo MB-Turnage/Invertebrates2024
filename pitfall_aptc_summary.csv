@@ -1,0 +1,33 @@
+"parent","n_samples_reassigned","individuals_reassigned","assigned_to","n_samples_caught","n_samples_kept_as_parent"
+"diptera",11,1691,"megaselia; phoridae; sciaridae",32,21
+"hemiptera",21,424,"aphidae; cicadellidae; deltocephalinae; miridae",25,4
+"coleoptera",25,419,"acrossidius_tasmaniae; coccinella_undecimpunctata; cotes; harpalus_affinis; latridiidae; listronotus.bonariensis; odontria; sitona; staphylininae; stenolophini",28,3
+"isopoda",5,260,"porcellio_scaber",11,6
+"opiliones",21,169,"nelima_doriae; nuncia; phalangium_opilio",22,1
+"hymenoptera",3,111,"alysiini; ichneumonioidea; odiaglyptus_biformis",30,27
+"coccinella",13,79,"coccinella_undecimpunctata",13,0
+"amphipoda",8,72,"talitridae",8,0
+"orthoptera",7,60,"bobilla; pleioplectron_simplex",10,3
+"gastropoda",7,52,"deroceras",8,1
+"carabidae",9,48,"harpalus_affinis; mecodema_moniliferum; notagonum_submetallicum; pentagonicini; stenolophini",12,3
+"lithobiomorpha",8,30,"henicopidae; lithobius; lithobius_forticatus",8,0
+"stylommatophora",9,26,"deroceras",9,0
+"acrossidius",3,19,"acrossidius_tasmaniae",3,0
+"cicadellidae",5,16,"deltocephalinae",19,14
+"neuroptera",4,15,"chrysopidae; micromus_tasmaniae",4,0
+"sitona",1,13,"sitona_lepidus",13,12
+"lithobius",2,12,"lithobius_forticatus",8,6
+"hemerobiidae",4,11,"micromus_tasmaniae",4,0
+"lepidoptera",3,6,"orocrambus; tineidae",18,15
+"allotrochosina",1,4,"allotrochosina_schauinsladi",1,0
+"harpalinae",1,3,"stenolophini",1,0
+"mecodema",3,3,"mecodema_moniliferum",3,0
+"bobilla",1,2,"bobilla_nigrova",8,7
+"curculionidae",2,2,"listronotus",3,1
+"dermaptera",1,2,"forficula_dentata",1,0
+"diplopoda",1,2,"ophyiulus_pilosus",1,0
+"julida",1,1,"ophyiulus_pilosus",1,0
+"labarrus",1,1,"labarrus_lividus",1,0
+"listronotus",1,1,"listronotus.bonariensis",5,4
+"lycosidae",1,1,"anoteropsis",2,1
+"reduviidae",1,1,"stenolemus_fraterculus",1,0

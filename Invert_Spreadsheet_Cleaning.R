@@ -3,8 +3,6 @@
 # Project: Invertebrate Biodiversity in Farmland Hedgerow Study
 # Script Purpose: Initial Data Cleaning, produces "Invert_Data_R_Version"
 # Author: Mary Buford Turnage
-# Date Created: 2025-03-19
-# Last Modified: 2026-08-27
 # Version Control: GitHub Repo: https://github.com/MB-Turnage/Invertebrates2024.git
 
 ###############################################################################################
@@ -569,10 +567,28 @@ long_pitfall <- long_pitfall %>%
 long_pitfall <- long_pitfall %>%                             # Renaming "invert type" to species
   rename(species = invert_type)
 
+
+
+
+
 ### Moving values from "species" into their correct taxonomic group columns ###
 
 ## Correcting Spelling Errors ##
 
+# Correcting unknown_diptera and wingless_diptera to diptera #
+long_pitfall <- long_pitfall %>%
+  mutate(
+    species = str_replace_all(species, c(
+      "wingless_diptera" = "diptera")
+    )
+  )
+
+long_pitfall <- long_pitfall %>%
+  mutate(
+    species = str_replace_all(species, c(
+      "unknown_diptera" = "diptera")
+    )
+  )
 # Correcting Staphylininae to Staphylinidae #
 long_pitfall <- long_pitfall %>%
   mutate(
@@ -644,15 +660,15 @@ long_pitfall <- long_pitfall %>%
 ## Moving values to order based on their character strings ##
 long_pitfall <- long_pitfall %>%
   mutate(
-    order = ifelse(species %in% c("coleoptera", "julida", "araneae", "orthoptera", "diptera", "hymenoptera", "lepidoptera", "opiliones", "lithobiomorpha", "stylommatophora", "neuroptera", "hemiptera", "amphipoda", "dermaptera", "isopoda", "thysanoptera"), species, order),     # Move selected values
-    species = ifelse(species %in% c("coleoptera", "julida", "araneae", "orthoptera", "diptera", "hymenoptera", "lepidoptera", "opiliones", "lithobiomorpha", "stylommatophora", "neuroptera", "hemiptera", "amphipoda", "dermaptera", "isopoda", "thysanoptera"), NA_character_, species)     # Replace with "NA"
+    order = ifelse(species %in% c("coleoptera", "julida", "araneae", "orthoptera", "diptera", "hymenoptera", "lepidoptera", "opiliones", "lithobiomorpha", "stylommatophora", "neuroptera", "hemiptera", "amphipoda", "dermaptera", "isopoda", "thysanoptera", "pseudoscorpiones", "psocodea"), species, order),     # Move selected values
+    species = ifelse(species %in% c("coleoptera", "julida", "araneae", "orthoptera", "diptera", "hymenoptera", "lepidoptera", "opiliones", "lithobiomorpha", "stylommatophora", "neuroptera", "hemiptera", "amphipoda", "dermaptera", "isopoda", "thysanoptera", "pseudoscorpiones", "psocodea"), NA_character_, species)     # Replace with "NA"
   )
 
 # Moving values to family #
 long_pitfall <- long_pitfall %>%
   mutate(
-    family = ifelse(species %in% c("carabidae", "talitridae", "sciaridae", "miridae", "cicadellidae", "aphidae", "tetragnathidae", "gnphosidae", "theridiidae", "salticidae", "lycosidae",  "anthicidae", "cerambycidae", "curculionidae", "latridiidae", "lynphiidae", "chrysopidae", "reduviidae", "henicopidae", "ichneumonioidea", "tineidae", "muscidae", "proctotrupidae"), species, family),  # Move selected values to family
-    species = ifelse(species %in% c("carabidae", "talitridae", "sciaridae", "miridae", "cicadellidae", "aphidae", "tetragnathidae", "gnphosidae", "theridiidae", "salticidae", "lycosidae",  "anthicidae", "cerambycidae", "curculionidae", "latridiidae", "lynphiidae", "chrysopidae", "reduviidae", "henicopidae", "ichneumonioidea", "tineidae", "muscidae", "proctotrupidae"), NA_character_, species))    # Replace with "NA" 
+    family = ifelse(species %in% c("carabidae", "talitridae", "sciaridae", "miridae", "cicadellidae", "aphidae", "tetragnathidae", "gnphosidae", "theridiidae", "salticidae", "lycosidae",  "anthicidae", "cerambycidae", "curculionidae", "latridiidae", "lynphiidae", "chrysopidae", "reduviidae", "henicopidae", "ichneumonioidea", "tineidae", "muscidae", "proctotrupidae", "hemerobiidae", "phoridae"), species, family),  # Move selected values to family
+    species = ifelse(species %in% c("carabidae", "talitridae", "sciaridae", "miridae", "cicadellidae", "aphidae", "tetragnathidae", "gnphosidae", "theridiidae", "salticidae", "lycosidae",  "anthicidae", "cerambycidae", "curculionidae", "latridiidae", "lynphiidae", "chrysopidae", "reduviidae", "henicopidae", "ichneumonioidea", "tineidae", "muscidae", "proctotrupidae", "hemerobiidae", "phoridae"), NA_character_, species))    # Replace with "NA" 
 
 
 # Moving values to subfamily #
@@ -685,14 +701,14 @@ long_pitfall <- long_pitfall %>%
 
 long_pitfall <- long_pitfall %>%
   mutate(
-    class = ifelse(species %in% c("collembola", "diplopoda"), species, class),
-    species = ifelse(species %in% c("collembola", "diplopoda"), NA_character_, species)
+    class = ifelse(species %in% c("collembola", "diplopoda", "gastropoda"), species, class),
+    species = ifelse(species %in% c("collembola", "diplopoda", "gastropoda"), NA_character_, species)
   )
 
 long_pitfall <- long_pitfall %>%
   mutate(
-    superorder = ifelse(species %in% c("Mite", "Mites"), species, superorder),
-    species = ifelse(species %in% c("Mite", "Mites"), NA_character_, species)
+    superorder = ifelse(species %in% c("mite", "mites"), species, superorder),
+    species = ifelse(species %in% c("mite", "mites"), NA_character_, species)
   )
 
 # Filling the higher taxonomic cells #
@@ -737,7 +753,8 @@ long_pitfall <- long_pitfall %>%
       is.na(genus) & species == "phalangium_opilio" ~ "phalangium",
       is.na(genus) & species == "nelima_doriae" ~ "nelima",
       is.na(genus) & species == "ophyiulus_pilosus" ~ "ophyiulus",
-      is.na(genus) & species == "porcellio scaber" ~ "porcellio",
+      is.na(genus) & species == "porcellio_scaber" ~ "porcellio",
+      is.na(genus) & species == "odiaglyptus_biformis" ~ "odiaglyptus",
       TRUE ~ genus
     ),
     
@@ -938,22 +955,9 @@ long_pitfall <- long_pitfall %>%
 long_pitfall %>% count(LTU_rank, sort = TRUE)
 
 
-#### Save cleaned data ####
-## Save light, long_pan, and long_pitfall into .xlsx files ####
-my_list <- list(
-  long_pitfall = long_pitfall,
-  long_pan = long_pan,
-  light = light
-)
-
-write_xlsx(my_list, "/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Data/Data Spreadsheets/Chapter 2/Invert_Spreadsheets/Inverts_Data_R_Version.xlsx")
 
 #### Add in hedgerow data ####
 
-## Read in each sheet seperately - not sure if I actually need ot have the master in here ##
-long_pitfall <- read_excel('/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Data/Data Spreadsheets/Chapter 2/Invert_Spreadsheets/Inverts_Data_R_Version.xlsx', sheet = "long_pitfall")
-light <- read_excel('/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Data/Data Spreadsheets/Chapter 2/Invert_Spreadsheets/Inverts_Data_R_Version.xlsx', sheet = "light")
-long_pan <- read_excel('/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Data/Data Spreadsheets/Chapter 2/Invert_Spreadsheets/Inverts_Data_R_Version.xlsx', sheet = "long_pan")
 
 # Convert to tibbles #
 long_pitfall<-as_tibble(long_pitfall)
@@ -1009,6 +1013,7 @@ hedge_data <- hedge_data%>%
       TRUE ~ habitat_type                                             # keep all other values unchanged
     )
   )
+
 
 
 
@@ -1161,12 +1166,12 @@ pitfall_matrix <- build_matrix(pitfall_hedge_data)
 #cd "/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Code/Chapter 2/Invertebrates_2024/Invertebrates_2024"write.csv(pitfall_matrix, "~/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Code/Chapter 2/Invertebrates_2024/Invertebrates_2024/pitfall_matrix.csv")
 
 
-###############################################################################################
-# Pitfall data audit
+
+##### Pitfall data audit ####
 # Run AFTER the cleaning script (through the line that builds pitfall_matrix), so that
 # hedge_data, pitfall_hedge_data and pitfall_matrix are in memory.
 # Nothing here modifies your data; it only prints checks.
-###############################################################################################
+
 
 library(dplyr)
 library(tidyr)
@@ -1186,10 +1191,9 @@ habitat_types <- c("Native", "NonNative", "Field", "Fence")   # same as in build
 # Fresh copy of the cleaned long data (the cleaning script overwrites long_pitfall later on)
 lp <- read_excel(clean_file, sheet = "long_pitfall")
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 1: Do the grand totals agree at every step?
+
+#### CHECK 1: Do the grand totals agree at every step? ####
 # raw sheet -> long_pitfall -> after hedge join -> matrix. They should all be equal.
-# ---------------------------------------------------------------------------------------------
 raw_txt <- read_excel(raw_file, sheet = "Pitfall_Traps_Original", col_types = "text") %>%
   clean_names()
 
@@ -1215,20 +1219,19 @@ cat("Rows in long_pitfall:", nrow(lp),
     "| rows after hedge join:", nrow(pitfall_hedge_data),
     "(a bigger number after the join means rows were duplicated)\n") # looks like they are the same
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 2: Does hedge_data have more than one row per farm x habitat_type?
+
+#### CHECK 2: Does hedge_data have more than one row per farm x habitat_type? ####
 # If so, the many-to-many join copies every invert row once per hedge row -> double counting.
-# ---------------------------------------------------------------------------------------------
+
 cat("\n==== CHECK 2: hedge_data rows per farm x habitat_type (any n > 1 = double counting) ====\n")
 print(hedge_data %>% count(farm, habitat_type) %>% filter(n > 1), n = Inf)
 
 # it doesn't look like it
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 3: Abundance in habitat types / farms that build_matrix() drops
+#### CHECK 3: Abundance in habitat types / farms that build_matrix() drops ####
 # The scaffold only keeps Native, NonNative, Field, Fence. Anything else (Mix, typos,
 # "Non-native", trailing spaces, NA farm) is silently left out of the matrix.
-# ---------------------------------------------------------------------------------------------
+
 cat("\n==== CHECK 3: abundance that never reaches the matrix ====\n")
 print(
   pitfall_hedge_data %>%
@@ -1238,10 +1241,10 @@ print(
   n = Inf
 )
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 4: Cells in the raw sheet that are not numbers
+
+#### CHECK 4: Cells in the raw sheet that are not numbers ####
 # as.numeric() inside suppressWarnings() turns these into NA, and they are lost as counts.
-# ---------------------------------------------------------------------------------------------
+
 cat("\n==== CHECK 4: non-numeric count cells in the raw sheet (these were lost) ====\n")
 print(
   raw_txt %>%
@@ -1261,11 +1264,11 @@ print(names(raw_txt)[str_detect(names(raw_txt), "total|note|comment|sum|^x\\d")]
 # note - there are tons of rows that have NA/blank abundances, checked with claude and learned this is from this line in my cleaning "pitfall[1:95, 6:50][is.na(pitfall[1:95, 6:50])] <- 0" which dictates which rows to fill with
 # zero, but this will not affect the matrix since the code treats NA and O the same
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 5: Names the cleaning code meant to fix but didn't
+
+#### CHECK 5: Names the cleaning code meant to fix but didn't ####
 # clean_names() turns "Pleioplectron_simplex...61" into "pleioplectron_simplex_61",
 # "Mite" into "mite", and spaces/dots into "_", so several fixes never match.
-# ---------------------------------------------------------------------------------------------
+
 cat("\n==== CHECK 5: leftover suspicious names (duplicates, capitals, spaces, dots) ====\n")
 print(
   lp %>%
@@ -1285,12 +1288,12 @@ print(
     summarise(abundance = sum(abundance, na.rm = TRUE), .groups = "drop"),
   n = Inf
 )
-# 13 LTUs with no order assigned - #### start here with gnphosidae tomorrow - already fixed a few - get out all errors in these data sheets
+# no LTUs with no order assigned
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 6: Trace one LTU from long data to matrix
+
+#### CHECK 6: Trace one LTU from long data to matrix ####
 # Searches the LTU AND every taxonomic column, partial match, ignoring case.
-# ---------------------------------------------------------------------------------------------
+
 trace_ltu <- function(pattern) {
   cat("\n==== TRACE:", pattern, "====\n")
   hits <- lp %>%
@@ -1322,14 +1325,14 @@ trace_ltu <- function(pattern) {
         n = Inf)
 }
 
-trace_ltu("acrossid")   # partial match also catches "acrossidus" typos
+trace_ltu("coccinell")   # partial match also catches "acrossidus" typos
 
-# looks good - no acrossid mismatches, could/should check for others
+# looks good - no "acrossid" or "coccinell" mismatches, could/should check for others 
 
-# ---------------------------------------------------------------------------------------------
-# CHECK 7: Parent-child LTU pairs (for your aggregation step later)
+
+#### CHECK 7: Parent-child LTU pairs (for your aggregation step later) ####
 # e.g. "acrossidius" (genus) alongside "acrossidius_tasmaniae" (species)
-# ---------------------------------------------------------------------------------------------
+
 cat("\n==== CHECK 7: LTUs that are ancestors of other LTUs ====\n")
 ltu_tab <- lp %>%
   filter(abundance > 0) %>%
@@ -1345,4 +1348,14 @@ print(
   n = Inf
 )
 
-# quite a few
+#### Save cleaned data ####
+## Save light, long_pan, and long_pitfall into .xlsx files ####
+my_list <- list(
+  long_pitfall = long_pitfall,
+  long_pan = long_pan,
+  light = light
+)
+
+write_xlsx(my_list, "/Users/marybufordturnage/Library/CloudStorage/OneDrive-UniversityofCanterbury 2/PhD_General/Data/Data Spreadsheets/Chapter 2/Invert_Spreadsheets/Inverts_Data_R_Version.xlsx")
+
+# move to 02_Resolve_LTUs script to aggregate parent-child conflicts for abundance, richness/diversity, and composition analysis preparation #
