@@ -1,0 +1,17 @@
+"parent","n_samples_reassigned","individuals_reassigned","assigned_to","n_samples_caught","n_samples_kept_as_parent"
+"coccinella",13,79,"coccinella_undecimpunctata",13,0
+"carabidae",9,48,"harpalus_affinis; mecodema_moniliferum; notagonum_submetallicum; pentagonicini; stenolophini",12,3
+"acrossidius",3,19,"acrossidius_tasmaniae",3,0
+"cicadellidae",5,16,"deltocephalinae",19,14
+"sitona",1,13,"sitona_lepidus",13,12
+"lithobius",2,12,"lithobius_forticatus",8,6
+"hemerobiidae",4,11,"micromus_tasmaniae",4,0
+"allotrochosina",1,4,"allotrochosina_schauinsladi",1,0
+"harpalinae",1,3,"stenolophini",1,0
+"mecodema",3,3,"mecodema_moniliferum",3,0
+"bobilla",1,2,"bobilla_nigrova",8,7
+"curculionidae",2,2,"listronotus",3,1
+"labarrus",1,1,"labarrus_lividus",1,0
+"listronotus",1,1,"listronotus.bonariensis",5,4
+"lycosidae",1,1,"anoteropsis",2,1
+"reduviidae",1,1,"stenolemus_fraterculus",1,0
