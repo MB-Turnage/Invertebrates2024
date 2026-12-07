@@ -353,3 +353,6 @@ coarse_moved %>%
   select(farm, habitat_type, parent, parent_abundance, assigned_to, child_abundance_before, ratio)
 
 # looks like huge ratios for coarse individuals assigned to finer levels, thinking I'll move forward with analysis on the non-coarse matrix for now.
+
+# Move on to 03_PitfallTrap_Analysis
+
