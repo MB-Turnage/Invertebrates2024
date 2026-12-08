@@ -401,7 +401,31 @@ pitfall_comm %>%
 ## 9. Save ##
 write.csv(taxa_contrib, file.path(code_dir, "pitfall_mvabund_taxa_contributions.csv"), row.names = FALSE)
 
-#### DIVERSIRY (Shannon and Simpson) ####
+#### Table to present composition results ####
+# Put "A vs B" and "A-B" labels into one consistent, alphabetical form
+std_pair <- function(x) sapply(strsplit(x, " vs |-"),
+                               function(s) paste(sort(trimws(s)), collapse = " vs "))
+
+permdisp_holm <- p.adjust(bd_centroid_test$pairwise$permuted, method = "holm")
+
+pairwise_table <- pw %>%
+  mutate(pair = std_pair(comparison)) %>%
+  select(pair, comparison, F, R2, p_permanova = p, p_permanova_holm = p_holm) %>%
+  left_join(tibble(pair = std_pair(rownames(mv_pairwise$pairwise.comp.table)),
+                   LR_mvabund = mv_pairwise$pairwise.comp.table[, "Observed statistic"],
+                   p_mvabund_adj = mv_pairwise$pairwise.comp.table[, "Free Stepdown Adjusted P-Value"]),
+            by = "pair") %>%
+  left_join(tibble(pair = std_pair(names(permdisp_holm)),
+                   p_permdisp_holm = permdisp_holm),
+            by = "pair") %>%
+  select(-pair) %>%
+  mutate(across(c(F, R2, LR_mvabund), ~ round(.x, 2)),
+         across(starts_with("p_"), ~ round(.x, 3)))
+
+pairwise_table
+write.csv(pairwise_table, file.path(code_dir, "pitfall_pairwise_results.csv"), row.names = FALSE)
+
+#### DIVERSITY (Shannon and Simpson) ####
 # Uses pitfall_comm (main no-coarse matrix, raw counts - NOT square-root transformed;
 # diversity indices need the real proportions) and pitfall_meta from the composition section.
 
@@ -457,7 +481,9 @@ res_hill1 <- simulateResiduals(shannon1)
 plot(res_hill1)
 
 drop1(shannon1, test = "Chisq")
-emmeans(shannon1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+shannon1_emmeans <- emmeans(shannon1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+
+pairs(shannon1_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 # Simpson (Hill 2)
 simpson1 <- glmmTMB(
@@ -482,7 +508,9 @@ res_hill2 <- simulateResiduals(simpson1)
 plot(res_hill2)
 
 drop1(simpson1, test = "Chisq")
-emmeans(simpson1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+simpson1_emmeans <- emmeans(simpson1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+pairs(simpson1_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
+
 
 ## 3. Optional: allow for catch size ##
 # Shannon is somewhat sensitive to how many individuals were caught; Simpson much less so.
