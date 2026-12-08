@@ -24,13 +24,22 @@ habitat_cols   <- c("Native" = "#1b7837", "NonNative" = "#d95f02",
                     "Fence" = "#7570b3", "Field" = "#8c510a")
 
 #### Load data ####
-# check.names = FALSE stops read.csv from altering LTU column names
-pitfall_summary <- read.csv(file.path(code_dir, "pitfall_sample_summary.csv")) %>%
+
+# total individuals per sample (including coarse parents), richness from the sample-level rule 
+# (keep parent only if no finer LTU children are in sample, assign parent to most abundant child in sample)
+# used for: abundance and richness models
+pitfall_summary <- read.csv(file.path(code_dir, "pitfall_sample_summary.csv")) %>%           
   mutate(farm = factor(farm),
          habitat_type = factor(habitat_type, levels = habitat_levels))
 
+# check.names = FALSE stops read.csv from altering LTU column names
+
+# main composition data, counts LTUs per sample after APTC-S with order-level-or-coarser parents removed where a descendent was caught
+# used for nmds, permdisp, permanova, mvabund, and sensitivity checks
 pitfall_matrix <- read.csv(file.path(code_dir, "pitfall_composition_matrix_nocoarse.csv"),
                            check.names = FALSE)
+
+# same but with coarse parents assigned to a child instead of removed
 pitfall_matrix_full <- read.csv(file.path(code_dir, "pitfall_composition_matrix.csv"),
                                 check.names = FALSE)
 
@@ -54,7 +63,8 @@ stopifnot(
 )
 sum(colSums(pitfall_matrix[, taxa_cols]) == 0)   # LTUs with zero total; should be 0
 
-#### 1. ABUNDANCE ####
+#### ABUNDANCE ####
+# Do some habitats catch more invertebrates than others?
 # Uses ALL individuals (from the sample summary), not the composition matrix.
 # Negative binomial because insect counts are usually overdispersed. - checked and it was
 # Farm as a random effect: samples on the same farm are not independent.
@@ -117,7 +127,8 @@ abund_3_emmeans
 # test whether these differences are statistically meaningful
 pairs(abund_3_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
-#### 2. RICHNESS ####
+#### RICHNESS ####
+# Do some habitats have more kinds of invertebrates
 # Uses richness from the sample-level rule (sample summary).
 # Start with Poisson. Richness is often UNDERdispersed; if testDispersion says so,
 # switch family to genpois (generalised Poisson) and re-check.
@@ -198,8 +209,9 @@ pitfall_summary %>%
 
 
 #### COMMUNITY COMPOSITION ####
+# Do habitats have different mixtures of taxa regardless of totals
 
-#### Prepare matrix for vegan ####
+### Prepare matrix for vegan ###
 set.seed(42)
 
 # Bray-Curtis = sum of differences / sum of totals. For two empty samples that's 0/0,
@@ -218,11 +230,11 @@ pitfall_meta <- pitfall_matrix %>%
          habitat_type = factor(habitat_type, levels = habitat_levels))
 
 
-#### Transform and dissimilarity ####
+### Transform and dissimilarity ###
 pitfall_t    <- sqrt(pitfall_comm)
 pitfall_bray <- vegdist(pitfall_t, method = "bray")
 
-#### NMDS ####
+#### NMDS ###
 nmds_pitfall <- metaMDS(pitfall_t, distance = "bray", k = 2, trymax = 100, autotransform = FALSE) # usable
 nmds3        <- metaMDS(pitfall_t, distance = "bray", k = 3, trymax = 100, autotransform = FALSE)
 nmds_pitfall$stress
@@ -268,7 +280,7 @@ scores3 %>% arrange(NMDS1) %>% head(3)
 summary(rowSums(pitfall_comm))
 # I think it looks fine but will check later with sensitivity
 
-#### PERMDISP ####
+#### PERMDISP ###
 # tests whether habitats differ in how variable their communities are (spread, not about which taxa are present)
 perm_ctrl <- how(nperm = 999, blocks = pitfall_meta$farm)
 
@@ -293,7 +305,7 @@ p.adjust(bd_median_test$pairwise$permuted, method = "holm")
 bd_centroid        # "Average distance to centroid" for each habitat, larger values mean more variation
 boxplot(bd_centroid, col = habitat_cols[levels(pitfall_meta$habitat_type)])
 
-#### PERMANOVA ####
+#### PERMANOVA ###
 # Permutations are restricted within farms, so the farm term's p-value is not a valid test;
 # farm is in the model to remove farm-to-farm variation. Report the habitat_type row.
 set.seed(42)
@@ -322,7 +334,7 @@ pw
 
 ####  MODEL-BASED COMPOSITION  MVABUND ####
 # trying in place of permanova to try and deal with the permadisp problem (can't tell if difference is from spread or composition)
-# instead fits a negative binomial model to each taxon to handle that abundant taxa vary more (Wharton et al. 2012)
+# instead fits a negative binomial model to each taxon - handles abundant taxa vary more (Wharton et al. 2012)
 # also tells you which taxa drive the habitat differences, which PERMANOVA can't
 # Uses pitfall_comm and pitfall_meta from the composition section.
 
@@ -389,9 +401,142 @@ pitfall_comm %>%
 ## 9. Save ##
 write.csv(taxa_contrib, file.path(code_dir, "pitfall_mvabund_taxa_contributions.csv"), row.names = FALSE)
 
+#### DIVERSIRY (Shannon and Simpson) ####
+# Uses pitfall_comm (main no-coarse matrix, raw counts - NOT square-root transformed;
+# diversity indices need the real proportions) and pitfall_meta from the composition section.
+
+
+## 1. Calculate the indices for each sample ##
+# shannon_H     = Shannon index H
+# gini_simpson  = 1 - Simpson's D: probability two random individuals are DIFFERENT taxa (0-1)
+# hill1         = exp(H)             -> "effective number of taxa", Shannon version
+# hill2         = 1 / Simpson's D    -> "effective number of taxa", Simpson version (inverse Simpson)
+# Hill numbers are in units of taxa, so they sit on the same scale as richness:
+#   richness (q = 0) >= hill1 (q = 1) >= hill2 (q = 2). The gap shows how uneven the sample is.
+
+diversity_tbl <- pitfall_meta %>%
+  mutate(sample       = rownames(pitfall_comm),
+         shannon_H    = diversity(pitfall_comm, index = "shannon"),
+         gini_simpson = diversity(pitfall_comm, index = "simpson"),
+         hill2        = diversity(pitfall_comm, index = "invsimpson"),
+         hill1        = exp(shannon_H)) %>%
+  left_join(pitfall_summary %>%
+              select(farm, habitat_type, richness, abundance, mean_height, mean_canopy_layers),
+            by = c("farm", "habitat_type"))
+
+# Sanity checks
+stopifnot(all(diversity_tbl$hill2 <= diversity_tbl$hill1 + 1e-9),
+          all(diversity_tbl$hill1 <= diversity_tbl$richness + 1e-9))
+summary(diversity_tbl[, c("richness", "hill1", "hill2", "shannon_H", "gini_simpson")])
+
+## 2. Models ##
+# Hill numbers are positive and right-skewed, so they are modelled on the log scale
+# (Gaussian mixed model of log(hill)). Farm as a random effect, as before.
+# emmeans back-transforms automatically, so results come out as ratios between habitats.
+
+# Shannon (Hill 1)
+shannon1 <- glmmTMB(
+  log(hill1) ~ habitat_type + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon1) # AIC: 45 - best fit
+
+shannon2 <- glmmTMB(
+  log(hill1) ~ habitat_type * mean_height + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon2) # 48
+
+shannon3 <- glmmTMB(
+  log(hill1) ~ habitat_type + mean_height + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon3) # 46
+
+res_hill1 <- simulateResiduals(shannon1)
+plot(res_hill1)
+
+drop1(shannon1, test = "Chisq")
+emmeans(shannon1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+
+# Simpson (Hill 2)
+simpson1 <- glmmTMB(
+  log(hill2) ~ habitat_type + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson1) # AIC: 53 - best fit
+
+simpson2 <- glmmTMB(
+  log(hill2) ~ habitat_type * mean_height + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson2) # AIC: 57
+
+simpson3 <- glmmTMB(
+  log(hill2) ~ habitat_type + mean_height + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson3) # AIC: 55
+
+res_hill2 <- simulateResiduals(simpson1)
+plot(res_hill2)
+
+drop1(simpson1, test = "Chisq")
+emmeans(simpson1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+
+## 3. Optional: allow for catch size ##
+# Shannon is somewhat sensitive to how many individuals were caught; Simpson much less so.
+# As with richness, adding log(abundance) asks: do habitats differ at the same catch size?
+shannon_ab <- glmmTMB(log(hill1) ~ habitat_type + log(abundance) + (1 | farm), data = diversity_tbl)
+summary(shannon_ab)
+drop1(shannon_ab, test = "Chisq")
+
+simpson_ab <- glmmTMB(log(hill2) ~ habitat_type + log(abundance) + (1 | farm), data = diversity_tbl)
+summary(simpson_ab)
+drop1(simpson_ab, test = "Chisq")
+
+## 4. Optional: if you prefer to report the raw Shannon index H instead of Hill 1 ##
+# H is roughly symmetric, so it can be modelled directly
+# m_H <- glmmTMB(shannon_H ~ habitat_type + (1 | farm), data = diversity_tbl)
+# plot(simulateResiduals(m_H)); drop1(m_H, test = "Chisq")
+# emmeans(m_H, pairwise ~ habitat_type, adjust = "holm")   # differences in H, not ratios
+
+## 5. Sensitivity: without the 5-individual sample ##
+# Diversity from a very small catch is mostly chance
+small_sample <- diversity_tbl$sample[which.min(diversity_tbl$abundance)]
+small_sample
+m_hill1_noout <- update(shannon1, data = filter(diversity_tbl, sample != small_sample))
+m_hill2_noout <- update(simpson1, data = filter(diversity_tbl, sample != small_sample))
+drop1(m_hill1_noout, test = "Chisq")
+drop1(m_hill2_noout, test = "Chisq")
+
+## 6. Plot: richness, Shannon and Simpson side by side (all in units of taxa) ##
+diversity_tbl %>%
+  select(habitat_type, richness, hill1, hill2) %>%
+  pivot_longer(-habitat_type, names_to = "index", values_to = "value") %>%
+  mutate(index = factor(index, levels = c("richness", "hill1", "hill2"),
+                        labels = c("Richness (q = 0)", "Shannon diversity (q = 1)",
+                                   "Simpson diversity (q = 2)"))) %>%
+  ggplot(aes(habitat_type, value, colour = habitat_type)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, size = 2) +
+  facet_wrap(~ index, scales = "free_y") +
+  scale_colour_manual(values = habitat_cols, guide = "none") +
+  labs(x = "Habitat", y = "Effective number of taxa") +
+  theme_bw()
+
+## 7. Save ##
+write.csv(diversity_tbl, file.path(code_dir, "pitfall_diversity.csv"), row.names = FALSE)
+
+
+
+
+
+
+
 # next: 
-# annelid should have been removed - error in the workflow somewhere, doceras too - check which dataset this workflow is using, also consider using the other
-# model diversity
-# make sure I understand this composition workflow so I know what it means, then consider individual group models (coleoptera, etc)
+
+# consider individual group models (coleoptera, etc)
+# write up casually the results and what they mean
 # and/or run pan and light traps
 
