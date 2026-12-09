@@ -139,7 +139,7 @@ araneae_abun_1 <- glmmTMB(
   data = pitfall_summary,
   family = nbinom1())
 
-summary(araneae_abun_1) # AIC: 280
+summary(araneae_abun_1) # AIC: 280 - used in postoc tests 
 
 # with interaction with btw habitat type and height
 araneae_abun_2 <- glmmTMB(
@@ -147,7 +147,7 @@ araneae_abun_2 <- glmmTMB(
   data = pitfall_summary,
   family = nbinom1())
 
-summary(araneae_abun_2) # AIC: 278 - best fit
+summary(araneae_abun_2) # AIC: 278 - best fit but post hoc tests look weird
 
 # without interaction
 araneae_abun_3 <- glmmTMB(
@@ -180,15 +180,15 @@ testDispersion(res_abund) #
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
-drop1(araneae_abun_2, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
+drop1(araneae_abun_1, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
-coleoptera_emmeans <- emmeans(araneae_abun_2, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_emmeans <- emmeans(araneae_abun_1, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 
-coleoptera_emmeans
+aranea_emmeans
 
 # test whether these differences are statistically meaningful
-pairs(coleoptera_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
+pairs(aranea_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 #### RICHNESS ####
 # Do some habitats have more kinds of invertebrates
@@ -202,7 +202,7 @@ araneae_richness_1 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())                  # to fix underdispersion
 
-summary(araneae_richness_1) # AIC: 91 
+summary(araneae_richness_1) # AIC: 91 - best fit
 
 # with interaction with btw habitat type and height
 araneae_richness_2 <- glmmTMB(
@@ -241,7 +241,9 @@ plot(res_rich)
 testDispersion(res_rich)
 
 drop1(araneae_richness_1, test = "Chisq")
-emmeans(araneae_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+araneae_rich_emmeans <- emmeans(araneae_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+
+pairs(araneae_rich_emmeans, type = "response") 
 
 
 # test: richness rises with the number of individuals caught. To check whether habitat

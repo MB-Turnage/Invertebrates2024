@@ -220,7 +220,7 @@ coleoptera_abun_1 <- glmmTMB(
   family = nbinom1())
 
 summary(coleoptera_abun_1) # AIC: 272 - best fit
-summary(abund_1) # just curious (looks different)
+
 
 # with interaction with btw habitat type and height
 coleoptera_abund_2 <- glmmTMB(
@@ -322,8 +322,10 @@ plot(res_rich)
 testDispersion(res_rich)
 
 drop1(cole_family_richness_1, test = "Chisq")
-emmeans(cole_family_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+coleo_fam_rich_emmeans <- emmeans(cole_family_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
 
+# test whether these differences are statistically meaningful
+pairs(coleo_fam_rich_emmeans, type = "response") 
 
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:

@@ -241,9 +241,9 @@ plot(res_rich)
 testDispersion(res_rich)
 
 drop1(coleoptera_richness_1, test = "Chisq")
-emmeans(coleoptera_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+coleo_rich_emmeans <- emmeans(coleoptera_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
 
-
+pairs(coleo_rich_emmeans, type = "response")
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:
 # "do habitats differ in the number of taxa, even when they've caught the same number of individuals?"
