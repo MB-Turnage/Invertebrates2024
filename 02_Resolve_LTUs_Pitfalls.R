@@ -1,7 +1,7 @@
 ###############################################################################################
 
 # Project: Invertebrate Biodiversity in Farmland Hedgerow Study
-# Script Purpose: Resolve parent-child LTU conflicts to prepare data for abundance, richness/diversity, and composition analysis
+# Script Purpose: Resolve parent-child LTU conflicts in pitfall traps to prepare data for abundance, richness/diversity, and composition analysis
 # Author: Mary Buford Turnage
 # Version Control: GitHub Repo: https://github.com/MB-Turnage/Invertebrates2024.git
 

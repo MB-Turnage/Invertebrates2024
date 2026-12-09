@@ -1,0 +1,11 @@
+"parent","n_samples_reassigned","individuals_reassigned","assigned_to","n_samples_caught","n_samples_kept_as_parent"
+"coleoptera",14,131,"carabidae; cartodere_bifasciata; coccinella; curculionidae; latridiidae; staphylinidae; stenolophini",24,10
+"lepidoptera",10,38,"peris_rapae",16,6
+"diptera",1,30,"megaselia",30,29
+"araneae",7,17,"anoteropsis; lynphiidae",14,7
+"curculionidae",1,4,"sitona",2,1
+"carabidae",3,3,"pentagonicini; stenolophini",4,1
+"harpalinae",3,3,"pentagonicini; stenolophini",3,0
+"coccinella",1,1,"coccinella_undecimpunctata",6,5
+"latridiidae",1,1,"cartodere_bifasciata",3,2
+"orthoptera",1,1,"bobilla",3,2
