@@ -113,7 +113,7 @@ summary(abund_5) # AIC: 405
 # Residual checks - look for: no pattern in plots, non-significant dispersion/outlier tests
 res_abund <- simulateResiduals(abund_3)
 plot(res_abund)
-testDispersion(res_abund) # looiks good
+testDispersion(res_abund) # looks good
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 

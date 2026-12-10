@@ -234,3 +234,122 @@ write.csv(aptc_summary, file.path(code_dir, "pan_aptc_summary.csv"), row.names =
 
 #### APTC-S: Without order-level parents ####
 
+#### SENSITIVITY: APTC-S WITHOUT ORDER-LEVEL (OR COARSER) PARENTS ###
+# Same steps as the main APTC-S section, except parents at order, superorder, class or phylum
+# level are NOT reassigned. In samples where one of their descendants was caught, they are
+# dropped (like the 'level' option in Cuffney et al. 2007). In samples where no descendant
+# was caught, they stay as their own LTU, as in the main version.
+# Run AFTER the main APTC-S section (uses present, ancestors, ambiguous, terminal, samples,
+# pan_sample_summary).
+
+
+coarse_ranks <- c("order", "superorder", "class", "phylum")                # this is where I could drop order and just remove the higher categories if I wanted
+
+## 1. Split ambiguous parents into fine (reassigned) and coarse (dropped) ##
+ltu_ranks <- long_pan %>%
+  filter(!is.na(LTU)) %>%
+  distinct(LTU, LTU_rank)
+
+coarse_ltus <- ltu_ranks$LTU[ltu_ranks$LTU_rank %in% coarse_ranks]
+
+ambiguous_fine   <- ambiguous %>% filter(!LTU %in% coarse_ltus)
+ambiguous_coarse <- ambiguous %>% filter(LTU %in% coarse_ltus)
+
+## 2. Find the target for each fine ambiguous parent in each sample ##
+aptc_targets_nocoarse <- ambiguous_fine %>%
+  rename(parent = LTU) %>%
+  inner_join(ancestors %>% rename(child = LTU, parent = ancestor),
+             by = "parent", relationship = "many-to-many") %>%       # parent -> all its descendants
+  inner_join(terminal, by = c(sample_cols, "child")) %>%              # ...that were caught here
+  group_by(across(all_of(sample_cols)), parent) %>%
+  arrange(desc(child_abundance), child, .by_group = TRUE) %>%         # most numerous first; ties -> alphabetical
+  slice_head(n = 1) %>%
+  ungroup()
+
+## 3. Reassignment log ##
+aptc_log_nocoarse <- aptc_targets_nocoarse %>%
+  left_join(present %>% select(all_of(sample_cols), parent = LTU, parent_abundance = abundance),
+            by = c(sample_cols, "parent")) %>%
+  select(all_of(sample_cols), parent, parent_abundance,
+         assigned_to = child, child_abundance_before = child_abundance) %>%
+  arrange(parent)
+
+## 4. Coarse parents set aside (caught with a descendant in the same sample) ##
+coarse_dropped <- present %>%
+  semi_join(ambiguous_coarse, by = c(sample_cols, "LTU"))
+
+coarse_dropped %>%
+  group_by(LTU) %>%
+  summarise(n_samples = n(), individuals = sum(abundance), .groups = "drop") %>%
+  arrange(desc(individuals)) %>%
+  print(n = Inf)
+
+## 5. Apply: drop coarse parents, relabel reassigned parents, re-sum ##
+aptc_counts_nocoarse <- present %>%
+  anti_join(ambiguous_coarse, by = c(sample_cols, "LTU")) %>%
+  left_join(aptc_log_nocoarse %>% select(all_of(sample_cols), LTU = parent, assigned_to),
+            by = c(sample_cols, "LTU")) %>%
+  mutate(LTU = coalesce(assigned_to, LTU)) %>%
+  group_by(across(all_of(sample_cols)), LTU) %>%
+  summarise(abundance = sum(abundance), .groups = "drop")
+
+## 6. Composition matrix ##
+pan_composition_matrix_nocoarse <- samples %>%
+  left_join(aptc_counts_nocoarse %>% pivot_wider(names_from = LTU, values_from = abundance, values_fill = 0),
+            by = sample_cols) %>%
+  mutate(across(-all_of(sample_cols), ~ replace_na(.x, 0))) %>%
+  arrange(farm, habitat_type)
+
+## 7. Checks ##
+# a) Individuals conserved, apart from the dropped coarse parents
+stopifnot(sum(aptc_counts_nocoarse$abundance) == sum(present$abundance) - sum(coarse_dropped$abundance))
+
+# b) LTUs per sample still equal richness in the sample summary
+richness_check_nocoarse <- aptc_counts_nocoarse %>%
+  group_by(across(all_of(sample_cols))) %>%
+  summarise(n_LTU_after_aptc = n(), .groups = "drop") %>%
+  full_join(pan_sample_summary %>% select(all_of(sample_cols), richness), by = sample_cols) %>%
+  mutate(n_LTU_after_aptc = replace_na(n_LTU_after_aptc, 0L))
+stopifnot(all(richness_check_nocoarse$n_LTU_after_aptc == richness_check_nocoarse$richness))
+
+# c) Every reassigned parent went to one of its own descendants
+stopifnot(nrow(anti_join(aptc_log_nocoarse, ancestors,
+                         by = c("assigned_to" = "LTU", "parent" = "ancestor"))) == 0)
+
+## 8. Overview ##
+aptc_summary_nocoarse <- aptc_log_nocoarse %>%
+  group_by(parent) %>%
+  summarise(n_samples_reassigned   = n(),
+            individuals_reassigned = sum(parent_abundance),
+            assigned_to = paste(sort(unique(assigned_to)), collapse = "; "),
+            .groups = "drop") %>%
+  left_join(present %>% group_by(parent = LTU) %>%
+              summarise(n_samples_caught = n(), .groups = "drop"), by = "parent") %>%
+  mutate(n_samples_kept_as_parent = n_samples_caught - n_samples_reassigned) %>%
+  arrange(desc(individuals_reassigned))
+
+cat("Individuals reassigned:", sum(aptc_log_nocoarse$parent_abundance), "of", sum(present$abundance), "\n")
+cat("Coarse-parent individuals dropped:", sum(coarse_dropped$abundance), "\n")
+cat("LTU columns - main:", ncol(pan_composition_matrix) - length(sample_cols),
+    "| no coarse:", ncol(pan_composition_matrix_nocoarse) - length(sample_cols), "\n")
+
+## 9. Save ##
+write.csv(pan_composition_matrix_nocoarse, file.path(code_dir, "pan_composition_matrix_nocoarse.csv"), row.names = FALSE)
+write.csv(aptc_log_nocoarse,     file.path(code_dir, "pan_aptc_log_nocoarse.csv"),     row.names = FALSE)
+write.csv(aptc_summary_nocoarse, file.path(code_dir, "pan_aptc_summary_nocoarse.csv"), row.names = FALSE)
+
+
+# How big is the coarse reassignment overall?
+coarse_moved <- aptc_log %>%
+  left_join(ltu_ranks, by = c("parent" = "LTU")) %>%
+  filter(LTU_rank %in% coarse_ranks)
+
+sum(coarse_moved$parent_abundance) / sum(present$abundance)   # share of all individuals
+
+# Cases where a big coarse count was piled onto a small child
+coarse_moved %>%
+  mutate(ratio = parent_abundance / child_abundance_before) %>%
+  arrange(desc(ratio)) %>%
+  select(farm, habitat_type, parent, parent_abundance, assigned_to, child_abundance_before, ratio)
+
+# move on to 03a_PanTrap_Analysis

@@ -1,0 +1,10 @@
+"farm","habitat_type","parent","parent_abundance","assigned_to","child_abundance_before"
+"EL2","Fence","carabidae",1,"stenolophini",1
+"MT7","Field","carabidae",1,"pentagonicini",1
+"MT8","Native","carabidae",1,"pentagonicini",1
+"MT7","Field","coccinella",1,"coccinella_undecimpunctata",1
+"MT7","Field","curculionidae",4,"sitona",1
+"EL2","Fence","harpalinae",1,"stenolophini",1
+"MT7","Field","harpalinae",1,"pentagonicini",1
+"MT8","Native","harpalinae",1,"pentagonicini",1
+"EL2","Native","latridiidae",1,"cartodere_bifasciata",1

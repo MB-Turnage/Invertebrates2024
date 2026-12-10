@@ -233,7 +233,7 @@ write.csv(aptc_summary, file.path(code_dir, "pitfall_aptc_summary.csv"), row.nam
 
 #### APTC-S: Without order-level parents ####
 
-#### SENSITIVITY: APTC-S WITHOUT ORDER-LEVEL (OR COARSER) PARENTS ####
+#### SENSITIVITY: APTC-S WITHOUT ORDER-LEVEL (OR COARSER) PARENTS ###
 # Same steps as the main APTC-S section, except parents at order, superorder, class or phylum
 # level are NOT reassigned. In samples where one of their descendants was caught, they are
 # dropped (like the 'level' option in Cuffney et al. 2007). In samples where no descendant
