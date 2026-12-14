@@ -242,6 +242,7 @@ testDispersion(res_rich)
 
 drop1(coleoptera_richness_1, test = "Chisq")
 coleo_rich_emmeans <- emmeans(coleoptera_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+coleo_rich_emmeans
 
 pairs(coleo_rich_emmeans, type = "response")
 # test: richness rises with the number of individuals caught. To check whether habitat

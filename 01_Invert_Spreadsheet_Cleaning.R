@@ -54,7 +54,10 @@ pitfall <- pitfall %>%
   mutate(across(-all_of(id_cols),
                 ~ replace_na(as.numeric(.x), 0)))     # blank = 0, for every count column
 
-pan[1:33, 6:39][is.na(pan[1:33, 6:39])] <- 0 
+pan <- pan %>%
+  filter(!is.na(site_name)) %>%                      # drop empty Excel rows
+  mutate(across(-all_of(id_cols),
+                ~ replace_na(as.numeric(.x), 0)))     # blank = 0, for every count column
 
 ## Light is in a different format, so checking if the count column is string ##
 str(light)

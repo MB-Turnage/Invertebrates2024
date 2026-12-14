@@ -3,7 +3,6 @@
 "BA6","Native","acrossidius",10,"acrossidius_tasmaniae",9
 "TE4","Native","acrossidius",1,"acrossidius_tasmaniae",1
 "MT8","Native","allotrochosina",4,"allotrochosina_schauinsladi",4
-"MT7","Fence","bobilla",2,"bobilla_nigrova",2
 "BA5","Field","carabidae",1,"notagonum_submetallicum",1
 "BA5","Native","carabidae",15,"stenolophini",14
 "BA5","NonNative","carabidae",4,"stenolophini",3
@@ -13,11 +12,6 @@
 "LI1","Fence","carabidae",15,"harpalus_affinis",15
 "MT7","Fence","carabidae",1,"mecodema_moniliferum",1
 "TE4","NonNative","carabidae",2,"pentagonicini",3
-"BA5","Native","cicadellidae",4,"deltocephalinae",1
-"BA6","NonNative","cicadellidae",3,"deltocephalinae",1
-"MT8","Native","cicadellidae",1,"deltocephalinae",1
-"TE4","Native","cicadellidae",3,"deltocephalinae",2
-"TE4","NonNative","cicadellidae",5,"deltocephalinae",3
 "BA5","Fence","coccinella",18,"coccinella_undecimpunctata",8
 "BA5","Field","coccinella",1,"coccinella_undecimpunctata",1
 "BA5","Native","coccinella",7,"coccinella_undecimpunctata",7
@@ -40,11 +34,8 @@
 "EL2","Field","hemerobiidae",1,"micromus_tasmaniae",1
 "BA6","Native","labarrus",1,"labarrus_lividus",1
 "BA5","Fence","listronotus",1,"listronotus.bonariensis",48
-"BA6","NonNative","lithobius",4,"lithobius_forticatus",1
-"LI1","Field","lithobius",8,"lithobius_forticatus",1
 "MT8","Fence","lycosidae",1,"anoteropsis",5
 "MT7","Fence","mecodema",1,"mecodema_moniliferum",1
 "TA3","Native","mecodema",1,"mecodema_moniliferum",1
 "TE4","NonNative","mecodema",1,"mecodema_moniliferum",1
-"MT8","Native","reduviidae",1,"stenolemus_fraterculus",1
 "BA6","Fence","sitona",13,"sitona_lepidus",2

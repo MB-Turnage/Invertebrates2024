@@ -74,12 +74,16 @@ pan_abund_1 <- glmmTMB(
   data = pan_summary,
   family = nbinom2())
 
-summary(pan_abund_1) # AIC: 383
+summary(pan_abund_1) # AIC: 399
 
 # Residual checks - look for: no pattern in plots, non-significant dispersion/outlier tests
 res_abund <- simulateResiduals(pan_abund_1)
 plot(res_abund)
-testDispersion(res_abund) # looks good
+testDispersion(res_abund) # looks ok except for the 25% quantile, some residuals sit lower than expected
+
+res_pan2 <- simulateResiduals(pan_abund_1, n = 1000)   # use your nbinom2 model's name
+plotResiduals(res_pan2, form = pan_summary$habitat_type)
+
 
 # with interaction with btw habitat type and height
 pan_abund_2 <- glmmTMB(
@@ -87,7 +91,7 @@ pan_abund_2 <- glmmTMB(
   data = pan_summary,
   family = nbinom2())
 
-summary(pan_abund_2) # AIC: 371 - best fit
+summary(pan_abund_2) # AIC: 389 - best fit but not sure about the interaction
 
 # without interaction
 pan_abund_3 <- glmmTMB(
@@ -96,7 +100,12 @@ pan_abund_3 <- glmmTMB(
   family = nbinom2()
 )
 
-summary(pan_abund_3) # AIC: 376
+summary(pan_abund_3) # AIC: 395 - best fit without interaction, using this in results for now
+
+res_abund <- simulateResiduals(pan_abund_3)
+plot(res_abund)
+testDispersion(res_abund) # looks better
+
 
 # with interaction with btw habitat type and height
 pan_abund_4 <- glmmTMB(
@@ -104,7 +113,7 @@ pan_abund_4 <- glmmTMB(
   data = pan_summary,
   family = nbinom2())
 
-summary(pan_abund_4) # AIC: 372 - best fit
+summary(pan_abund_4) # AIC: 390
 
 # with interaction with btw habitat type and height
 pan_abund_5 <- glmmTMB(
@@ -112,19 +121,19 @@ pan_abund_5 <- glmmTMB(
   data = pan_summary,
   family = nbinom2())
 
-summary(pan_abund_5) # AIC: 385
+summary(pan_abund_5) # AIC: 401
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
-drop1(pan_abund_2, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
+drop1(pan_abund_3, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
-pan_abund_2_emmeans <- emmeans(pan_abund_2, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+pan_abund_3_emmeans <- emmeans(pan_abund_3, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 
-pan_abund_2_emmeans
+pan_abund_3_emmeans
 
 # test whether these differences are statistically meaningful
-pairs(pan_abund_2_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
+pairs(pan_abund_3_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 
 #### RICHNESS ####
@@ -141,10 +150,10 @@ pan_richness_1 <- glmmTMB(
 
 summary(pan_richness_1) # AIC: 123
 
-# Residual checks - look for: no pattern in plots, non-significant dispersion/outlier tests
+ # Residual checks - look for: no pattern in plots, non-significant dispersion/outlier tests
 res_abund <- simulateResiduals(pan_richness_1)
 plot(res_abund)
-testDispersion(res_abund) # looks good
+testDispersion(res_abund) # looks okay to move forward, except for the 75% quantile, some residuals sit slightly higher than expected
 
 # with interaction with btw habitat type and height
 pan_richness_2 <- glmmTMB(
@@ -152,7 +161,7 @@ pan_richness_2 <- glmmTMB(
   data = pan_summary,
   family = genpois())
 
-summary(pan_richness_2) # 125
+summary(pan_richness_2) # 119
 
 # with interaction with btw habitat type and height
 pan_richness_3 <- glmmTMB(
@@ -160,22 +169,30 @@ pan_richness_3 <- glmmTMB(
   data = pan_summary,
   family = genpois())
 
-summary(pan_richness_3) # 123
+summary(pan_richness_3) # 118
 
 # with interaction with btw habitat type and height
 pan_richness_4 <- glmmTMB(
+  richness ~ habitat_type * mean_canopy_layers + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_4) # 118
+
+# with interaction with btw habitat type and height
+pan_richness_5 <- glmmTMB(
   richness ~ habitat_type + mean_canopy_layers + (1 | farm),
   data = pan_summary,
   family = genpois())
 
-summary(pan_richness_4) # 125
+summary(pan_richness_5) # 117 
 
-res_rich <- simulateResiduals(pan_richness_1)
+res_rich <- simulateResiduals(pan_richness_3)
 plot(res_rich)
 testDispersion(res_rich)
 
-drop1(pan_richness_1, test = "Chisq")
-emmeans(pan_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+drop1(pan_richness_3, test = "Chisq")
+emmeans(pan_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
 
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:

@@ -32,7 +32,7 @@
 "31",1,"AgFePT1","LI1","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,5,"hemiptera","order",1,0.5
 "32",1,"AgFePT1","LI1","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
 "33",1,"AgFePT1","LI1","Lincoln","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
-"34",1,"AgFePT1","LI1","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",1,0.5
+"34",1,"AgFePT1","LI1","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
 "35",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,12,"coleoptera","order",0.72,0.1
 "36",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",0.72,0.1
 "37",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",0.72,0.1
@@ -66,7 +66,7 @@
 "65",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,0,"hemiptera","order",0.72,0.1
 "66",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",0.72,0.1
 "67",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",0.72,0.1
-"68",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",0.72,0.1
+"68",1,"AgFiPT1","LI1","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",0.72,0.1
 "69",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,6,"coleoptera","order",4.26,2
 "70",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",4.26,2
 "71",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",4.26,2
@@ -100,7 +100,7 @@
 "99",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,17,"hemiptera","order",4.26,2
 "100",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",4.26,2
 "101",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",4.26,2
-"102",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",4.26,2
+"102",1,"AgNaPT1","LI1","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",4.26,2
 "103",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,2,"coleoptera","order",12.45,2
 "104",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",12.45,2
 "105",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",12.45,2
@@ -134,7 +134,7 @@
 "133",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,0,"hemiptera","order",12.45,2
 "134",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",12.45,2
 "135",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",12.45,2
-"136",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",12.45,2
+"136",1,"AgNNPT1","LI1","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",12.45,2
 "137",8,"HuFePT1","MT8","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",1,0.5
 "138",8,"HuFePT1","MT8","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",1,0.5
 "139",8,"HuFePT1","MT8","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",1,0.5
@@ -441,40 +441,40 @@
 "440",6,"LoFePT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
 "441",6,"LoFePT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
 "442",6,"LoFePT1","BA6","Bankside","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
-"443",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",1,0.5
-"444",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",1,0.5
-"445",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",1,0.5
-"446",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","stenolophini",NA,NA,0,"stenolophini","tribe",1,0.5
-"447",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","pentagonicini",NA,NA,0,"pentagonicini","tribe",1,0.5
-"448",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","staphylinidae",NA,NA,NA,NA,0,"staphylinidae","family",1,0.5
-"449",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","curculionidae",NA,NA,NA,NA,0,"curculionidae","family",1,0.5
-"450",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","curculionidae","entiminae","sitonini","sitona",NA,0,"sitona","genus",1,0.5
-"451",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella",NA,1,"coccinella","genus",1,0.5
-"452",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella","coccinella_undecimpunctata",0,"coccinella_undecimpunctata","species",1,0.5
-"453",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","latridiidae",NA,NA,NA,NA,0,"latridiidae","family",1,0.5
-"454",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","latridiidae","latridiinae","cartoderini","cartodere","cartodere_bifasciata",0,"cartodere_bifasciata","species",1,0.5
-"455",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","annelida",NA,NA,NA,NA,NA,NA,NA,NA,0,"annelida","phylum",1,0.5
-"456",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae",NA,NA,NA,NA,NA,0,"araneae","order",1,0.5
-"457",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae","lynphiidae",NA,NA,NA,NA,0,"lynphiidae","family",1,0.5
-"458",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae","lycosidae","artoriinae",NA,"anoteropsis",NA,0,"anoteropsis","genus",1,0.5
-"459",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","orthopterida","orthoptera",NA,NA,NA,NA,NA,0,"orthoptera","order",1,0.5
-"460",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","orthopterida","orthoptera","trigonidiidae","nemobiinae","nemobiini","bobilla",NA,0,"bobilla","genus",1,0.5
-"461",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","diptera",NA,NA,NA,NA,NA,64,"diptera","order",1,0.5
-"462",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","diptera","phoridae","phorinae",NA,"megaselia",NA,0,"megaselia","genus",1,0.5
-"463",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","hymenoptera",NA,NA,NA,NA,NA,56,"hymenoptera","order",1,0.5
-"464",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera",NA,NA,NA,NA,NA,1,"lepidoptera","order",1,0.5
-"465",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","pieridae","pierinae","pierini","pieris","peris_rapae",0,"peris_rapae","species",1,0.5
-"466",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","tineidae","hieroxestinae",NA,"oponga","oponga_omoscopa",0,"oponga_omoscopa","species",1,0.5
-"467",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","hepialidae",NA,NA,"wiseana",NA,0,"wiseana","genus",1,0.5
-"468",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida","parasitiformes","opiliones",NA,NA,NA,NA,NA,0,"opiliones","order",1,0.5
-"469",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","chilopoda",NA,"lithobiomorpha",NA,NA,NA,NA,NA,0,"lithobiomorpha","order",1,0.5
-"470",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","mollusca","gastropoda",NA,"stylommatophora",NA,NA,NA,NA,NA,0,"stylommatophora","order",1,0.5
-"471",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","neuropterida","neuroptera",NA,NA,NA,NA,NA,0,"neuroptera","order",1,0.5
-"472",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","neuropterida","neuroptera","chrysopidae",NA,NA,NA,NA,1,"chrysopidae","family",1,0.5
-"473",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,1,"hemiptera","order",1,0.5
-"474",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
-"475",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
-"476",6,"LoFiPT1","BA6","Bankside","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
+"443",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",0.72,0.1
+"444",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",0.72,0.1
+"445",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",0.72,0.1
+"446",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","stenolophini",NA,NA,0,"stenolophini","tribe",0.72,0.1
+"447",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","pentagonicini",NA,NA,0,"pentagonicini","tribe",0.72,0.1
+"448",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","staphylinidae",NA,NA,NA,NA,0,"staphylinidae","family",0.72,0.1
+"449",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","curculionidae",NA,NA,NA,NA,0,"curculionidae","family",0.72,0.1
+"450",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","curculionidae","entiminae","sitonini","sitona",NA,0,"sitona","genus",0.72,0.1
+"451",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella",NA,1,"coccinella","genus",0.72,0.1
+"452",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella","coccinella_undecimpunctata",0,"coccinella_undecimpunctata","species",0.72,0.1
+"453",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","latridiidae",NA,NA,NA,NA,0,"latridiidae","family",0.72,0.1
+"454",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","latridiidae","latridiinae","cartoderini","cartodere","cartodere_bifasciata",0,"cartodere_bifasciata","species",0.72,0.1
+"455",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","annelida",NA,NA,NA,NA,NA,NA,NA,NA,0,"annelida","phylum",0.72,0.1
+"456",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","arachnida",NA,"araneae",NA,NA,NA,NA,NA,0,"araneae","order",0.72,0.1
+"457",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","arachnida",NA,"araneae","lynphiidae",NA,NA,NA,NA,0,"lynphiidae","family",0.72,0.1
+"458",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","arachnida",NA,"araneae","lycosidae","artoriinae",NA,"anoteropsis",NA,0,"anoteropsis","genus",0.72,0.1
+"459",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","orthopterida","orthoptera",NA,NA,NA,NA,NA,0,"orthoptera","order",0.72,0.1
+"460",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","orthopterida","orthoptera","trigonidiidae","nemobiinae","nemobiini","bobilla",NA,0,"bobilla","genus",0.72,0.1
+"461",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","diptera",NA,NA,NA,NA,NA,64,"diptera","order",0.72,0.1
+"462",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","diptera","phoridae","phorinae",NA,"megaselia",NA,0,"megaselia","genus",0.72,0.1
+"463",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","hymenoptera",NA,NA,NA,NA,NA,56,"hymenoptera","order",0.72,0.1
+"464",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera",NA,NA,NA,NA,NA,1,"lepidoptera","order",0.72,0.1
+"465",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","pieridae","pierinae","pierini","pieris","peris_rapae",0,"peris_rapae","species",0.72,0.1
+"466",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","tineidae","hieroxestinae",NA,"oponga","oponga_omoscopa",0,"oponga_omoscopa","species",0.72,0.1
+"467",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","hepialidae",NA,NA,"wiseana",NA,0,"wiseana","genus",0.72,0.1
+"468",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","arachnida","parasitiformes","opiliones",NA,NA,NA,NA,NA,0,"opiliones","order",0.72,0.1
+"469",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","chilopoda",NA,"lithobiomorpha",NA,NA,NA,NA,NA,0,"lithobiomorpha","order",0.72,0.1
+"470",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","mollusca","gastropoda",NA,"stylommatophora",NA,NA,NA,NA,NA,0,"stylommatophora","order",0.72,0.1
+"471",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","neuropterida","neuroptera",NA,NA,NA,NA,NA,0,"neuroptera","order",0.72,0.1
+"472",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","neuropterida","neuroptera","chrysopidae",NA,NA,NA,NA,1,"chrysopidae","family",0.72,0.1
+"473",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,1,"hemiptera","order",0.72,0.1
+"474",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",0.72,0.1
+"475",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",0.72,0.1
+"476",6,"LoFiPT1","BA6","Bankside","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",0.72,0.1
 "477",6,"LoNaPT1","BA6","Bankside","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,2,"coleoptera","order",2.98333333333333,2.33333333333333
 "478",6,"LoNaPT1","BA6","Bankside","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",2.98333333333333,2.33333333333333
 "479",6,"LoNaPT1","BA6","Bankside","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",2.98333333333333,2.33333333333333
@@ -576,7 +576,7 @@
 "575",3,"OsFePT1","TA3","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,1,"hemiptera","order",1,0.5
 "576",3,"OsFePT1","TA3","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
 "577",3,"OsFePT1","TA3","Lincoln","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
-"578",3,"OsFePT1","TA3","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",1,0.5
+"578",3,"OsFePT1","TA3","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
 "579",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",0.72,0.1
 "580",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",0.72,0.1
 "581",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",0.72,0.1
@@ -610,7 +610,7 @@
 "609",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,13,"hemiptera","order",0.72,0.1
 "610",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",0.72,0.1
 "611",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",0.72,0.1
-"612",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",0.72,0.1
+"612",3,"OsFiPT1","TA3","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",0.72,0.1
 "613",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,3,"coleoptera","order",3.41333333333333,3
 "614",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",3.41333333333333,3
 "615",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",3.41333333333333,3
@@ -644,7 +644,7 @@
 "643",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,2,"hemiptera","order",3.41333333333333,3
 "644",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",3.41333333333333,3
 "645",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",3.41333333333333,3
-"646",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",3.41333333333333,3
+"646",3,"OsNaPT1","TA3","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",3.41333333333333,3
 "647",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,0,"coleoptera","order",2.81,1
 "648",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",2.81,1
 "649",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",2.81,1
@@ -678,41 +678,41 @@
 "677",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,5,"hemiptera","order",2.81,1
 "678",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",2.81,1
 "679",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",2.81,1
-"680",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",2.81,1
-"681",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",0.72,0.1
-"682",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",0.72,0.1
-"683",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",0.72,0.1
-"684",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","stenolophini",NA,NA,0,"stenolophini","tribe",0.72,0.1
-"685",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","pentagonicini",NA,NA,0,"pentagonicini","tribe",0.72,0.1
-"686",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","staphylinidae",NA,NA,NA,NA,1,"staphylinidae","family",0.72,0.1
-"687",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","curculionidae",NA,NA,NA,NA,0,"curculionidae","family",0.72,0.1
-"688",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","curculionidae","entiminae","sitonini","sitona",NA,0,"sitona","genus",0.72,0.1
-"689",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella",NA,0,"coccinella","genus",0.72,0.1
-"690",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella","coccinella_undecimpunctata",0,"coccinella_undecimpunctata","species",0.72,0.1
-"691",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","latridiidae",NA,NA,NA,NA,0,"latridiidae","family",0.72,0.1
-"692",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","latridiidae","latridiinae","cartoderini","cartodere","cartodere_bifasciata",0,"cartodere_bifasciata","species",0.72,0.1
-"693",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","annelida",NA,NA,NA,NA,NA,NA,NA,NA,0,"annelida","phylum",0.72,0.1
-"694",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","arachnida",NA,"araneae",NA,NA,NA,NA,NA,0,"araneae","order",0.72,0.1
-"695",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","arachnida",NA,"araneae","lynphiidae",NA,NA,NA,NA,0,"lynphiidae","family",0.72,0.1
-"696",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","arachnida",NA,"araneae","lycosidae","artoriinae",NA,"anoteropsis",NA,0,"anoteropsis","genus",0.72,0.1
-"697",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","orthopterida","orthoptera",NA,NA,NA,NA,NA,0,"orthoptera","order",0.72,0.1
-"698",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","orthopterida","orthoptera","trigonidiidae","nemobiinae","nemobiini","bobilla",NA,0,"bobilla","genus",0.72,0.1
-"699",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","diptera",NA,NA,NA,NA,NA,193,"diptera","order",0.72,0.1
-"700",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","diptera","phoridae","phorinae",NA,"megaselia",NA,0,"megaselia","genus",0.72,0.1
-"701",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","hymenoptera",NA,NA,NA,NA,NA,27,"hymenoptera","order",0.72,0.1
-"702",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera",NA,NA,NA,NA,NA,5,"lepidoptera","order",0.72,0.1
-"703",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","pieridae","pierinae","pierini","pieris","peris_rapae",4,"peris_rapae","species",0.72,0.1
-"704",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","tineidae","hieroxestinae",NA,"oponga","oponga_omoscopa",0,"oponga_omoscopa","species",0.72,0.1
-"705",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","lepidoptera","hepialidae",NA,NA,"wiseana",NA,0,"wiseana","genus",0.72,0.1
-"706",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","arachnida","parasitiformes","opiliones",NA,NA,NA,NA,NA,0,"opiliones","order",0.72,0.1
-"707",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","chilopoda",NA,"lithobiomorpha",NA,NA,NA,NA,NA,0,"lithobiomorpha","order",0.72,0.1
-"708",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","mollusca","gastropoda",NA,"stylommatophora",NA,NA,NA,NA,NA,0,"stylommatophora","order",0.72,0.1
-"709",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","neuropterida","neuroptera",NA,NA,NA,NA,NA,0,"neuroptera","order",0.72,0.1
-"710",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","neuropterida","neuroptera","chrysopidae",NA,NA,NA,NA,0,"chrysopidae","family",0.72,0.1
-"711",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,36,"hemiptera","order",0.72,0.1
-"712",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",0.72,0.1
-"713",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",0.72,0.1
-"714",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",0.72,0.1
+"680",3,"OsNNPT1","TA3","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",2.81,1
+"681",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",1,0.5
+"682",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",1,0.5
+"683",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",1,0.5
+"684",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","stenolophini",NA,NA,0,"stenolophini","tribe",1,0.5
+"685",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","pentagonicini",NA,NA,0,"pentagonicini","tribe",1,0.5
+"686",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","staphylinidae",NA,NA,NA,NA,1,"staphylinidae","family",1,0.5
+"687",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","curculionidae",NA,NA,NA,NA,0,"curculionidae","family",1,0.5
+"688",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","curculionidae","entiminae","sitonini","sitona",NA,0,"sitona","genus",1,0.5
+"689",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella",NA,0,"coccinella","genus",1,0.5
+"690",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella","coccinella_undecimpunctata",0,"coccinella_undecimpunctata","species",1,0.5
+"691",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","latridiidae",NA,NA,NA,NA,0,"latridiidae","family",1,0.5
+"692",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","latridiidae","latridiinae","cartoderini","cartodere","cartodere_bifasciata",0,"cartodere_bifasciata","species",1,0.5
+"693",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","annelida",NA,NA,NA,NA,NA,NA,NA,NA,0,"annelida","phylum",1,0.5
+"694",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae",NA,NA,NA,NA,NA,0,"araneae","order",1,0.5
+"695",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae","lynphiidae",NA,NA,NA,NA,0,"lynphiidae","family",1,0.5
+"696",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","arachnida",NA,"araneae","lycosidae","artoriinae",NA,"anoteropsis",NA,0,"anoteropsis","genus",1,0.5
+"697",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","orthopterida","orthoptera",NA,NA,NA,NA,NA,0,"orthoptera","order",1,0.5
+"698",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","orthopterida","orthoptera","trigonidiidae","nemobiinae","nemobiini","bobilla",NA,0,"bobilla","genus",1,0.5
+"699",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","diptera",NA,NA,NA,NA,NA,193,"diptera","order",1,0.5
+"700",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","diptera","phoridae","phorinae",NA,"megaselia",NA,0,"megaselia","genus",1,0.5
+"701",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","hymenoptera",NA,NA,NA,NA,NA,27,"hymenoptera","order",1,0.5
+"702",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera",NA,NA,NA,NA,NA,5,"lepidoptera","order",1,0.5
+"703",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","pieridae","pierinae","pierini","pieris","peris_rapae",4,"peris_rapae","species",1,0.5
+"704",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","tineidae","hieroxestinae",NA,"oponga","oponga_omoscopa",0,"oponga_omoscopa","species",1,0.5
+"705",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","endopterygota","lepidoptera","hepialidae",NA,NA,"wiseana",NA,0,"wiseana","genus",1,0.5
+"706",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","arachnida","parasitiformes","opiliones",NA,NA,NA,NA,NA,0,"opiliones","order",1,0.5
+"707",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","chilopoda",NA,"lithobiomorpha",NA,NA,NA,NA,NA,0,"lithobiomorpha","order",1,0.5
+"708",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","mollusca","gastropoda",NA,"stylommatophora",NA,NA,NA,NA,NA,0,"stylommatophora","order",1,0.5
+"709",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","neuropterida","neuroptera",NA,NA,NA,NA,NA,0,"neuroptera","order",1,0.5
+"710",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","neuropterida","neuroptera","chrysopidae",NA,NA,NA,NA,0,"chrysopidae","family",1,0.5
+"711",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,36,"hemiptera","order",1,0.5
+"712",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
+"713",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
+"714",7,"RaFiPT1 (RaFePT1)","MT7","Methven","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
 "715",7,"RaFiPT2 (RaFiPT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,11,"coleoptera","order",0.72,0.1
 "716",7,"RaFiPT2 (RaFiPT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,1,"carabidae","family",0.72,0.1
 "717",7,"RaFiPT2 (RaFiPT1)","MT7","Methven","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,1,"harpalinae","subfamily",0.72,0.1
@@ -814,7 +814,7 @@
 "813",7,"RaNNPT1","MT7","Methven","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,0,"hemiptera","order",8.80333333333333,1.33333333333333
 "814",7,"RaNNPT1","MT7","Methven","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",8.80333333333333,1.33333333333333
 "815",7,"RaNNPT1","MT7","Methven","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",8.80333333333333,1.33333333333333
-"816",7,"RaNNPT1","MT7","Methven","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",8.80333333333333,1.33333333333333
+"816",7,"RaNNPT1","MT7","Methven","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",8.80333333333333,1.33333333333333
 "817",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,77,"coleoptera","order",1,0.5
 "818",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,1,"carabidae","family",1,0.5
 "819",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,1,"harpalinae","subfamily",1,0.5
@@ -848,7 +848,7 @@
 "847",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,1,"hemiptera","order",1,0.5
 "848",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",1,0.5
 "849",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",1,0.5
-"850",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",1,0.5
+"850",2,"SiFePT1","EL2","Lincoln","Pan Trap","Fence","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",1,0.5
 "851",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,625,"coleoptera","order",0.72,0.1
 "852",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",0.72,0.1
 "853",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",0.72,0.1
@@ -882,7 +882,7 @@
 "881",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,6,"hemiptera","order",0.72,0.1
 "882",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",0.72,0.1
 "883",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",0.72,0.1
-"884",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",0.72,0.1
+"884",2,"SiFiPT1","EL2","Lincoln","Pan Trap","Field","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",0.72,0.1
 "885",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,7,"coleoptera","order",4.62,5
 "886",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",4.62,5
 "887",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",4.62,5
@@ -916,7 +916,7 @@
 "915",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,3,"hemiptera","order",4.62,5
 "916",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",4.62,5
 "917",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",4.62,5
-"918",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",4.62,5
+"918",2,"SiNaPT1","EL2","Lincoln","Pan Trap","Native","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",4.62,5
 "919",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,3,"coleoptera","order",6.88,1.33333333333333
 "920",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,1,"carabidae","family",6.88,1.33333333333333
 "921",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",6.88,1.33333333333333
@@ -950,7 +950,7 @@
 "949",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,45,"hemiptera","order",6.88,1.33333333333333
 "950",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",6.88,1.33333333333333
 "951",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",6.88,1.33333333333333
-"952",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",6.88,1.33333333333333
+"952",2,"SiNNPT1","EL2","Lincoln","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",6.88,1.33333333333333
 "953",5,"TeFePT1","BA5","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,1,"coleoptera","order",1,0.5
 "954",5,"TeFePT1","BA5","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",1,0.5
 "955",5,"TeFePT1","BA5","Bankside","Pan Trap","Fence","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",1,0.5
@@ -1087,37 +1087,3 @@
 "1086",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",25.64,2.66666666666667
 "1087",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",25.64,2.66666666666667
 "1088",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,0,"amphipoda","order",25.64,2.66666666666667
-"1089",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera",NA,NA,NA,NA,NA,0,"coleoptera","order",25.64,2.66666666666667
-"1090",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae",NA,NA,NA,NA,0,"carabidae","family",25.64,2.66666666666667
-"1091",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae",NA,NA,NA,0,"harpalinae","subfamily",25.64,2.66666666666667
-"1092",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","stenolophini",NA,NA,0,"stenolophini","tribe",25.64,2.66666666666667
-"1093",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","carabidae","harpalinae","pentagonicini",NA,NA,0,"pentagonicini","tribe",25.64,2.66666666666667
-"1094",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","staphylinidae",NA,NA,NA,NA,0,"staphylinidae","family",25.64,2.66666666666667
-"1095",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","curculionidae",NA,NA,NA,NA,0,"curculionidae","family",25.64,2.66666666666667
-"1096",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","curculionidae","entiminae","sitonini","sitona",NA,0,"sitona","genus",25.64,2.66666666666667
-"1097",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella",NA,0,"coccinella","genus",25.64,2.66666666666667
-"1098",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","coccidellidae","coccinellinae","coccinellini","coccinella","coccinella_undecimpunctata",0,"coccinella_undecimpunctata","species",25.64,2.66666666666667
-"1099",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","latridiidae",NA,NA,NA,NA,0,"latridiidae","family",25.64,2.66666666666667
-"1100",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","coleoptera","latridiidae","latridiinae","cartoderini","cartodere","cartodere_bifasciata",0,"cartodere_bifasciata","species",25.64,2.66666666666667
-"1101",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","annelida",NA,NA,NA,NA,NA,NA,NA,NA,0,"annelida","phylum",25.64,2.66666666666667
-"1102",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida",NA,"araneae",NA,NA,NA,NA,NA,0,"araneae","order",25.64,2.66666666666667
-"1103",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida",NA,"araneae","lynphiidae",NA,NA,NA,NA,0,"lynphiidae","family",25.64,2.66666666666667
-"1104",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida",NA,"araneae","lycosidae","artoriinae",NA,"anoteropsis",NA,0,"anoteropsis","genus",25.64,2.66666666666667
-"1105",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","orthopterida","orthoptera",NA,NA,NA,NA,NA,0,"orthoptera","order",25.64,2.66666666666667
-"1106",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","orthopterida","orthoptera","trigonidiidae","nemobiinae","nemobiini","bobilla",NA,0,"bobilla","genus",25.64,2.66666666666667
-"1107",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","diptera",NA,NA,NA,NA,NA,267,"diptera","order",25.64,2.66666666666667
-"1108",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","diptera","phoridae","phorinae",NA,"megaselia",NA,0,"megaselia","genus",25.64,2.66666666666667
-"1109",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","hymenoptera",NA,NA,NA,NA,NA,20,"hymenoptera","order",25.64,2.66666666666667
-"1110",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","lepidoptera",NA,NA,NA,NA,NA,0,"lepidoptera","order",25.64,2.66666666666667
-"1111",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","lepidoptera","pieridae","pierinae","pierini","pieris","peris_rapae",0,"peris_rapae","species",25.64,2.66666666666667
-"1112",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","lepidoptera","tineidae","hieroxestinae",NA,"oponga","oponga_omoscopa",0,"oponga_omoscopa","species",25.64,2.66666666666667
-"1113",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","endopterygota","lepidoptera","hepialidae",NA,NA,"wiseana",NA,0,"wiseana","genus",25.64,2.66666666666667
-"1114",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida","parasitiformes","opiliones",NA,NA,NA,NA,NA,2,"opiliones","order",25.64,2.66666666666667
-"1115",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","chilopoda",NA,"lithobiomorpha",NA,NA,NA,NA,NA,0,"lithobiomorpha","order",25.64,2.66666666666667
-"1116",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","mollusca","gastropoda",NA,"stylommatophora",NA,NA,NA,NA,NA,0,"stylommatophora","order",25.64,2.66666666666667
-"1117",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","neuropterida","neuroptera",NA,NA,NA,NA,NA,0,"neuroptera","order",25.64,2.66666666666667
-"1118",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","neuropterida","neuroptera","chrysopidae",NA,NA,NA,NA,0,"chrysopidae","family",25.64,2.66666666666667
-"1119",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera",NA,NA,NA,NA,NA,7,"hemiptera","order",25.64,2.66666666666667
-"1120",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","insecta","codylognatha","hemiptera","reduviidae",NA,NA,NA,NA,0,"reduviidae","family",25.64,2.66666666666667
-"1121",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","arachnida","mites",NA,NA,NA,NA,NA,NA,0,"mites","superorder",25.64,2.66666666666667
-"1122",5,"TeNNPT1","BA5","Bankside","Pan Trap","NonNative","arthropoda","malacostraca","peracarida","amphipoda",NA,NA,NA,NA,NA,NA,"amphipoda","order",25.64,2.66666666666667

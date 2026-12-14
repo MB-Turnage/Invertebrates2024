@@ -139,7 +139,7 @@ richness_1 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())                  # to fix underdispersion
 
-summary(richness_1) # AIC: 183 - best fit 3
+summary(richness_1) # AIC: 174
 
 # with interaction with btw habitat type and height
 richness_2 <- glmmTMB(
@@ -147,7 +147,7 @@ richness_2 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())
 
-summary(richness_2) # 182 - best fit 1
+summary(richness_2) # 173
 
 # without interaction with btw habitat type and height
 richness_3 <- glmmTMB(
@@ -155,7 +155,7 @@ richness_3 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())
 
-summary(richness_3) # 183 - best fit 2
+summary(richness_3) # 174
 
 # with interaction with btw habitat type and canopy
 richness_4 <- glmmTMB(
@@ -163,7 +163,7 @@ richness_4 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())
 
-summary(richness_4) # 187
+summary(richness_4) # 178
 
 # without interaction with btw habitat type and canopy
 richness_5 <- glmmTMB(
@@ -171,7 +171,7 @@ richness_5 <- glmmTMB(
   data = pitfall_summary,
   family = genpois())
 
-summary(richness_5) # 185
+summary(richness_5) # 176
 
 res_rich <- simulateResiduals(richness_1)
 plot(res_rich)
@@ -423,7 +423,7 @@ pairwise_table <- pw %>%
          across(starts_with("p_"), ~ round(.x, 3)))
 
 pairwise_table
-write.csv(pairwise_table, file.path(code_dir, "pitfall_pairwise_results.csv"), row.names = FALSE)
+write.csv(pairwise_table, file.path(code_dir, "pitfall_pairwise_results2.csv"), row.names = FALSE)
 
 #### DIVERSITY (Shannon and Simpson) ####
 # Uses pitfall_comm (main no-coarse matrix, raw counts - NOT square-root transformed;
@@ -463,25 +463,26 @@ shannon1 <- glmmTMB(
   log(hill1) ~ habitat_type + (1 | farm),
   data = diversity_tbl)
 
-summary(shannon1) # AIC: 45 - best fit
+summary(shannon1) # AIC: 23
 
 shannon2 <- glmmTMB(
   log(hill1) ~ habitat_type * mean_height + (1 | farm),
   data = diversity_tbl)
 
-summary(shannon2) # 48
+summary(shannon2) # 22
 
 shannon3 <- glmmTMB(
   log(hill1) ~ habitat_type + mean_height + (1 | farm),
   data = diversity_tbl)
 
-summary(shannon3) # 46
+summary(shannon3) # 24
 
 res_hill1 <- simulateResiduals(shannon1)
 plot(res_hill1)
 
 drop1(shannon1, test = "Chisq")
 shannon1_emmeans <- emmeans(shannon1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+shannon1_emmeans
 
 pairs(shannon1_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
@@ -490,25 +491,26 @@ simpson1 <- glmmTMB(
   log(hill2) ~ habitat_type + (1 | farm),
   data = diversity_tbl)
 
-summary(simpson1) # AIC: 53 - best fit
+summary(simpson1) # AIC: 34
 
 simpson2 <- glmmTMB(
   log(hill2) ~ habitat_type * mean_height + (1 | farm),
   data = diversity_tbl)
 
-summary(simpson2) # AIC: 57
+summary(simpson2) # AIC: 34
 
 simpson3 <- glmmTMB(
   log(hill2) ~ habitat_type + mean_height + (1 | farm),
   data = diversity_tbl)
 
-summary(simpson3) # AIC: 55
+summary(simpson3) # AIC: 36
 
 res_hill2 <- simulateResiduals(simpson1)
 plot(res_hill2)
 
 drop1(simpson1, test = "Chisq")
 simpson1_emmeans <- emmeans(simpson1, pairwise ~ habitat_type, type = "response", adjust = "holm")
+simpson1_emmeans
 pairs(simpson1_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 
@@ -554,7 +556,7 @@ diversity_tbl %>%
   theme_bw()
 
 ## 7. Save ##
-write.csv(diversity_tbl, file.path(code_dir, "pitfall_diversity.csv"), row.names = FALSE)
+write.csv(diversity_tbl, file.path(code_dir, "pitfall_diversity2.csv"), row.names = FALSE)
 
 
 

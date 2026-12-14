@@ -22,17 +22,111 @@ sample_cols   <- c("farm", "habitat_type")   # what one "sample" is; add "site_n
 tax_cols      <- c("phylum", "class", "superorder", "order", "family",
                    "subfamily", "tribe", "genus", "species")
 
+
+# Mixed resolution (taxonomix sufficiency): orders in which MORE of than this share of individuals were identified to order are analyzed at order level. 
+# Set before looking at results
+coarsen_threshold <- 0.5
+
+#### Summarizing Specimen Per Rank ####
+rank_levels <- c("species", "genus", "tribe", "subfamily", "family",
+                 "order", "superorder", "class", "phylum")
+
+ids <- read_excel(file.path(data_dir, "Inverts_Data_R_Version.xlsx"), sheet = "long_pitfall") %>%
+  filter(!is.na(LTU), abundance > 0) %>%
+  mutate(LTU_rank = factor(LTU_rank, levels = rank_levels),
+         order    = coalesce(order, "(above order)"))       # for specimens that have no order (annelid, etc) adds "(above order)" to the order column to replace the NA
+
+## 1. Overall: individuals and LTUs at each rank
+ids %>%
+  group_by(LTU_rank) %>%
+  summarise(individuals = sum(abundance), LTUs = n_distinct(LTU), .groups = "drop") %>%
+  mutate(pct_individuals = round(100 * individuals / sum(individuals), 1),
+         cum_pct = cumsum(pct_individuals))
+
+## 2. By order: % of each order's individuals identified to each rank
+ids %>%
+  group_by(order, LTU_rank) %>%
+  summarise(individuals = sum(abundance), .groups = "drop_last") %>%
+  mutate(total = sum(individuals),
+         pct = round(100 * individuals / total)) %>%
+  select(order, total, LTU_rank, pct) %>%
+  pivot_wider(names_from = LTU_rank, values_from = pct, values_fill = 0,
+              names_expand = TRUE, names_prefix = "rank_") %>%
+  arrange(desc(total)) %>%
+  print(n = Inf)
+
+## 3. By habitat: is identification equally good everywhere?
+ids %>%
+  mutate(resolution = case_when(LTU_rank %in% c("species", "genus") ~ "species/genus",
+                                LTU_rank %in% c("tribe", "subfamily", "family") ~ "family-level",
+                                TRUE ~ "order or coarser")) %>%
+  group_by(habitat_type, resolution) %>%
+  summarise(individuals = sum(abundance), .groups = "drop_last") %>%
+  mutate(pct = round(100 * individuals / sum(individuals), 1)) %>%
+  select(-individuals) %>%
+  pivot_wider(names_from = resolution, values_from = pct)
+
+## 4. How much is actually ambiguous? (run in the 02 script, where present_flagged exists)
+# present_flagged %>%
+#   summarise(pct_individuals_ambiguous = 100 * sum(abundance[is_ambiguous]) / sum(abundance),
+#             pct_rows_ambiguous = 100 * mean(is_ambiguous))
+
+
 #### Load data ####
 long_pitfall <- read_excel(file.path(data_dir, "Inverts_Data_R_Version.xlsx"),
                            sheet = "long_pitfall") %>%           # name the sheet explicitly
   filter(!is.na(farm), habitat_type %in% habitat_types)
 
-# Hedgerow metrics: one row per farm x habitat_type
-hedge_metrics <- read.csv(file.path(code_dir, "pitfall_hedge_data.csv")) %>%
+long_pitfall_raw <- long_pitfall
+
+#### MIXED RESOLUTION: analyse poorly identified orders at order level ####
+# For each order, the share of its individuals identified only to order.
+# Orders above coarsen_threshold have every LTU relabelled as the order name, so e.g. all
+# Diptera become one "diptera" LTU. This is done BEFORE everything else, so the sample summary,
+# ambiguity rule and APTC-S below all work on the mixed-resolution data.
+
+order_resolution <- long_pitfall %>%
+  filter(!is.na(LTU), !is.na(order), abundance > 0) %>%
+  group_by(order) %>%
+  summarise(individuals    = sum(abundance),
+            share_order_id = sum(abundance[LTU_rank == "order"]) / sum(abundance),
+            .groups = "drop") %>%
+  mutate(analysed_at_order = share_order_id > coarsen_threshold) %>%
+  arrange(desc(individuals))
+
+order_resolution %>% print(n = Inf)                            # this table goes in the methods or supplementary information
+
+order_level <- order_resolution$order[order_resolution$analysed_at_order]
+order_level
+
+long_pitfall <- long_pitfall %>%
+  mutate(coarsen  = !is.na(order) & order %in% order_level,              # makes a temporary TRUE/FALSE column, gets TRUE if it has an order and is one of the orders in order_level, everything else gets FALSE
+         LTU      = if_else(coarsen, order, LTU),                        # flagged TRUE rows get their order as their LTU
+         LTU_rank = if_else(coarsen, "order", LTU_rank),                 # flagged TRUE rows get order as their LTU_rank 
+         across(c(family, subfamily, tribe, genus, species),             # clear only the ranks BELOW order
+                ~ if_else(coarsen, NA_character_, .x))) %>%
+  group_by(LTU) %>%                                                      # groups all the LTUs that now match (i.e., diptera)
+  mutate(across(c(superorder, class, phylum),                            # takes the superorder, class, and phylum from the first one and fills in those columns for all of those order to make sure they match
+                ~ if_else(coarsen, dplyr::first(na.omit(.x)), .x))) %>%
+  ungroup() %>%                                                         # removes the grouping so the code below still runs
+  select(-coarsen)                                                      # removes the temporary column
+
+# Checks: no individuals lost, and each coarsened order is now a single LTU
+stopifnot(sum(long_pitfall$abundance, na.rm = TRUE) == sum(long_pitfall_raw$abundance, na.rm = TRUE))
+long_pitfall %>%
+  filter(order %in% order_level, abundance > 0) %>%
+  distinct(order, LTU) %>%
+  count(order)                       # every n should be 1
+
+cat("LTUs before:", n_distinct(long_pitfall_raw$LTU[long_pitfall_raw$abundance > 0], na.rm = TRUE),
+    "| after mixed resolution:", n_distinct(long_pitfall$LTU[long_pitfall$abundance > 0], na.rm = TRUE), "\n")      # LTUs before: 107, LTUs after: 81, so 26 LTUs merged 
+
+
+hedge_metrics <- read.csv(file.path(code_dir, "pitfall_hedge_data.csv")) %>%       # Hedgerow metrics: one row per farm x habitat_type
   distinct(farm, habitat_type, mean_height, mean_canopy_layers)
 
-# Should print nothing - each farm x habitat must have exactly one set of hedge metrics
-hedge_metrics %>% count(farm, habitat_type) %>% filter(n > 1)
+
+hedge_metrics %>% count(farm, habitat_type) %>% filter(n > 1)                      # Should print nothing - each farm x habitat must have exactly one set of hedge metrics
 
 
 #### Sample list ####

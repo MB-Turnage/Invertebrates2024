@@ -242,6 +242,7 @@ testDispersion(res_rich)
 
 drop1(araneae_richness_1, test = "Chisq")
 araneae_rich_emmeans <- emmeans(araneae_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+araneae_rich_emmeans
 
 pairs(araneae_rich_emmeans, type = "response") 
 
