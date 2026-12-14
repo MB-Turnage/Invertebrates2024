@@ -120,7 +120,7 @@ long_pan %>%
   count(order)                       # every n should be 1
 
 cat("LTUs before:", n_distinct(long_pan_raw$LTU[long_pan_raw$abundance > 0], na.rm = TRUE),
-    "| after mixed resolution:", n_distinct(long_pan$LTU[long_pan$abundance > 0], na.rm = TRUE), "\n")      # LTUs before: 107, LTUs after: 81, so 26 LTUs merged 
+    "| after mixed resolution:", n_distinct(long_pan$LTU[long_pan$abundance > 0], na.rm = TRUE), "\n")      
 
 #### View hedgerow metrics ####
 # Hedgerow metrics: one row per farm x habitat_type

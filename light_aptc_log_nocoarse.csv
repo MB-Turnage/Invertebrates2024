@@ -1,0 +1,18 @@
+"farm","habitat_type","parent","parent_abundance","assigned_to","child_abundance_before"
+"EL2","Fence","carabidae",100,"notagonum submetallicum",7
+"EL2","Field","carabidae",4,"notagonum submetallicum",65
+"EL2","Native","carabidae",16,"notagonum submetallicum",1
+"EL2","NonNative","carabidae",9,"notagonum submetallicum",4
+"TA3","NonNative","carabidae",2,"agonochelia antipodium",1
+"EL2","Fence","crambidae",1,"hygraula nitens",3
+"EL2","Field","crambidae",5,"hygraula nitens",5
+"EL2","NonNative","crambidae",1,"hygraula nitens",6
+"MT7","Fence","crambidae",4,"hygraula nitens",20
+"MT7","Field","crambidae",3,"hygraula nitens",4
+"MT7","Native","crambidae",4,"hygraula nitens",10
+"MT8","Native","crambidae",1,"eudonia",1
+"TA3","NonNative","crambidae",4,"hygraula nitens",8
+"EL2","Native","geometridae",1,"epyaxa rosearia",1
+"TA3","NonNative","geometridae",1,"epyaxa rosearia",5
+"EL2","Field","orocrambus",1,"orocrambus flexuosellus",1
+"MT7","Native","orocrambus",1,"orocrambus flexuosellus",1
