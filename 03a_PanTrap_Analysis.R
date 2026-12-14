@@ -191,8 +191,8 @@ res_rich <- simulateResiduals(pan_richness_3)
 plot(res_rich)
 testDispersion(res_rich)
 
-drop1(pan_richness_3, test = "Chisq")
-emmeans(pan_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+drop1(pan_richness_5, test = "Chisq")
+emmeans(pan_richness_5, pairwise ~ habitat_type, type = "response", adjust = "holm") 
 
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:
