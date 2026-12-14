@@ -1,0 +1,21 @@
+"parent","n_samples_reassigned","individuals_reassigned","assigned_to","n_samples_caught","n_samples_kept_as_parent"
+"coleoptera",25,419,"acrossidius_tasmaniae; coccinella_undecimpunctata; cotes; harpalus_affinis; latridiidae; listronotus.bonariensis; odontria; sitona; staphylininae; stenolophini",28,3
+"opiliones",21,169,"nelima_doriae; nuncia; phalangium_opilio",22,1
+"coccinella",13,79,"coccinella_undecimpunctata",13,0
+"gastropoda",7,52,"deroceras",8,1
+"carabidae",9,48,"harpalus_affinis; mecodema_moniliferum; notagonum_submetallicum; pentagonicini; stenolophini",12,3
+"stylommatophora",9,26,"deroceras",9,0
+"acrossidius",3,19,"acrossidius_tasmaniae",3,0
+"neuroptera",4,15,"chrysopidae; micromus_tasmaniae",4,0
+"sitona",1,13,"sitona_lepidus",13,12
+"hemerobiidae",4,11,"micromus_tasmaniae",4,0
+"allotrochosina",1,4,"allotrochosina_schauinsladi",1,0
+"harpalinae",1,3,"stenolophini",1,0
+"mecodema",3,3,"mecodema_moniliferum",3,0
+"curculionidae",2,2,"listronotus",3,1
+"dermaptera",1,2,"forficula_dentata",1,0
+"diplopoda",1,2,"ophyiulus_pilosus",1,0
+"julida",1,1,"ophyiulus_pilosus",1,0
+"labarrus",1,1,"labarrus_lividus",1,0
+"listronotus",1,1,"listronotus.bonariensis",5,4
+"lycosidae",1,1,"anoteropsis",2,1

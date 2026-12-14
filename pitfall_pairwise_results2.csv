@@ -1,0 +1,7 @@
+"comparison","F","R2","p_permanova","p_permanova_holm","LR_mvabund","p_mvabund_adj","p_permdisp_holm"
+"Native vs NonNative",0.94,0.04,0.555,1,80.56,0.382,0.963
+"Native vs Fence",2.51,0.12,0.008,0.047,106.98,0.134,0.27
+"Native vs Field",1.55,0.08,0.141,0.422,87.1,0.333,0.963
+"NonNative vs Fence",3.69,0.16,0.008,0.047,118.26,0.083,0.072
+"NonNative vs Field",2.34,0.1,0.008,0.047,76.56,0.382,0.608
+"Fence vs Field",0.86,0.04,0.516,1,46.26,0.382,0.963
