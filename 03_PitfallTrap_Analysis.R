@@ -69,6 +69,28 @@ sum(colSums(pitfall_matrix[, taxa_cols]) == 0)   # LTUs with zero total; should 
 # Negative binomial because insect counts are usually overdispersed. - checked and it was
 # Farm as a random effect: samples on the same farm are not independent.
 
+# total abundance
+sum(pitfall_summary$abundance)
+
+# top abundance per habitat type #
+top_n <- 5   # how many taxa to show per habitat
+
+top_by_habitat <- pitfall_matrix %>%
+  pivot_longer(-c(farm, habitat_type), names_to = "taxon", values_to = "abundance") %>%
+  mutate(habitat_type = factor(habitat_type, levels = habitat_levels)) %>%
+  group_by(habitat_type, taxon) %>%
+  summarise(total     = sum(abundance),
+            n_present = sum(abundance > 0),       # samples it was caught in
+            n_samples = n(),
+            .groups = "drop_last") %>%
+  mutate(pct = round(100 * total / sum(total), 1)) %>%   # % of that habitat's catch
+  slice_max(total, n = top_n, with_ties = FALSE) %>%
+  mutate(rank = row_number(),
+         present = paste0(n_present, "/", n_samples)) %>%
+  ungroup()
+
+top_by_habitat %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
+
 # without hedgerow metrics
 abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),

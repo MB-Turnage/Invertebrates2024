@@ -180,10 +180,10 @@ testDispersion(res_abund) #
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
-drop1(araneae_abun_1, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
+drop1(araneae_abun_2, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
-aranea_emmeans <- emmeans(araneae_abun_1, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_emmeans <- emmeans(araneae_abun_2, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 
 aranea_emmeans
 
