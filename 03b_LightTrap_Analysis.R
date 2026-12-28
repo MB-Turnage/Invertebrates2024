@@ -68,6 +68,28 @@ sum(colSums(light_matrix[, taxa_cols]) == 0)   # LTUs with zero total; should be
 # Negative binomial because insect counts are usually overdispersed. - checked and it was
 # Farm as a random effect: samples on the same farm are not independent.
 
+# total abundance
+sum(light_summary$abundance)
+
+# top abundance per habitat type #
+top_n_light <- 5   # how many taxa to show per habitat
+
+top_by_habitat_light <- light_matrix %>%
+  pivot_longer(-c(farm, habitat_type), names_to = "taxon", values_to = "abundance") %>%
+  mutate(habitat_type = factor(habitat_type, levels = habitat_levels)) %>%
+  group_by(habitat_type, taxon) %>%
+  summarise(total     = sum(abundance),
+            n_present = sum(abundance > 0),       # samples it was caught in
+            n_samples = n(),
+            .groups = "drop_last") %>%
+  mutate(pct = round(100 * total / sum(total), 1)) %>%   # % of that habitat's catch
+  slice_max(total, n = top_n_light, with_ties = FALSE) %>%
+  mutate(rank = row_number(),
+         present = paste0(n_present, "/", n_samples)) %>%
+  ungroup()
+
+top_by_habitat_light %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
+
 # without hedgerow metrics
 light_abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
@@ -122,11 +144,15 @@ summary(light_abund_5) # AIC: 251
 
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
+drop1(light_abund_2, test = "Chisq")
 
 drop1(light_abund_3, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
 
+drop1(light_abund_4, test = "Chisq") 
+
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
-light_abund_3_emmeans <- emmeans(light_abund_3, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+# remember to change the model if needed
+light_abund_3_emmeans <- emmeans(light_abund_4, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 
 light_abund_3_emmeans
 
@@ -167,7 +193,7 @@ light_richness_3 <- glmmTMB(
   data = light_summary,
   family = poisson())
 
-summary(light_richness_3) # 151
+summary(light_richness_3) # 151 - best fit without interaction
 
 # with interaction with btw habitat type and height
 light_richness_4 <- glmmTMB(
@@ -175,7 +201,7 @@ light_richness_4 <- glmmTMB(
   data = light_summary,
   family = poisson())
 
-summary(light_richness_4) # 145
+summary(light_richness_4) # 145 - best fit with interaction
 
 # with interaction with btw habitat type and height
 light_richness_5 <- glmmTMB(
@@ -186,9 +212,16 @@ light_richness_5 <- glmmTMB(
 summary(light_richness_5) # 157
 
 drop1(light_richness_3, test = "Chisq")
+
+drop1(light_richness_4, test = "Chisq")
+
 light_rich_emmeans <- emmeans(light_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
 light_rich_emmeans
 pairs(light_rich_emmeans, type = "response")
+
+light_rich_emmeans2 <- emmeans(light_richness_4, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+light_rich_emmeans2
+pairs(light_rich_emmeans2, type = "response")
 
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:
@@ -197,7 +230,7 @@ m_rich_ab <- glmmTMB(richness ~ habitat_type + log(abundance) + (1 | farm),
                      family = poisson(), 
                      data = filter(light_summary, abundance > 0))
 
-summary(m_rich_ab) # answer: yes, Fence and Field have fewer taxa than hedgerows at the same catch size, while Native and NonNative are about the same
+summary(m_rich_ab) # answer: richness increases with the number of individuals caught
 
 ## Plot abundance and richness ##
 light_summary %>%
@@ -276,7 +309,7 @@ ggplot(scores3_long, aes(x, y, colour = habitat_type)) +
 
 
 
-scores3 %>% arrange(NMDS1) %>% head(3)     # not sure what I'm looking for here?
+scores3 %>% arrange(NMDS1) %>% head(3)     # TE4_Native is an outlier
 summary(rowSums(light_comm))
 
 
@@ -371,23 +404,25 @@ mv_pairwise$pairwise.comp.table
 
 ## 7. Which taxa drive the habitat effect? ##
 # p.uni = "adjusted" adds a test for every LTU, adjusted for multiple testing (slow)
-mv_uni <- anova(m_mv, bootID = perm_id, resamp = "pit.trap", test = "LR", p.uni = "adjusted")
+# mvabund converts names like "notagonum submetallicum" to "notagonum.submetallicum";
+# columns stay in the same order, so take the original names from light_comm
+stopifnot(identical(make.names(colnames(light_comm)), colnames(mv_uni$uni.test)))
 
 taxa_contrib <- tibble(
-  LTU      = colnames(mv_uni$uni.test),
-  deviance = mv_uni$uni.test["habitat_type", ],        # each LTU's contribution to the habitat effect
+  LTU      = colnames(light_comm),
+  deviance = mv_uni$uni.test["habitat_type", ],
   p_adj    = mv_uni$uni.p["habitat_type", ]
 ) %>%
   mutate(pct_of_total = 100 * deviance / sum(deviance)) %>%
   arrange(desc(deviance)) %>%
-  mutate(cum_pct = cumsum(pct_of_total))
+  mutate(cum_pct = cumsum(pct_of_total))  # top contributors; often a handful explain most of the effect
 
-taxa_contrib %>% print(n = 20)   # top contributors; often a handful explain most of the effect
+taxa_contrib
 
 ## 8. Direction: which habitat has more of each top taxon? ##
 top_taxa <- taxa_contrib$LTU[1:10]
 
-light_comm %>% #error in formatting causing an error with . between words
+light_comm %>% 
   mutate(habitat_type = light_meta$habitat_type) %>%
   select(habitat_type, all_of(top_taxa)) %>%
   pivot_longer(-habitat_type, names_to = "LTU", values_to = "abundance") %>%
