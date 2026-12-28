@@ -206,6 +206,7 @@ summary(tri_abund_5) # AIC: 187
 
 
 drop1(tri_abund_2, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
+drop1(tri_abund_3, test = "Chisq") 
 drop1(tri_abund_4, test = "Chisq") 
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
