@@ -134,7 +134,29 @@ sum(colSums(light_matrix[, taxa_cols]) == 0)   # LTUs with zero total; should be
 # Uses ALL individuals (from the sample summary), not the composition matrix.
 # Negative binomial because insect counts are usually overdispersed. - checked and it was
 # Farm as a random effect: samples on the same farm are not independent.
+# total abundance
+sum(light_summary$abundance)
 
+# top abundance per habitat type #
+top_n_lep <- 5   # how many taxa to show per habitat
+
+top_by_habitat_lep <- light_matrix %>%
+  pivot_longer(-c(farm, habitat_type), names_to = "taxon", values_to = "abundance") %>%
+  mutate(habitat_type = factor(habitat_type, levels = habitat_levels)) %>%
+  group_by(habitat_type, taxon) %>%
+  summarise(total     = sum(abundance),
+            n_present = sum(abundance > 0),       # samples it was caught in
+            n_samples = n(),
+            .groups = "drop_last") %>%
+  mutate(pct = round(100 * total / sum(total), 1)) %>%   # % of that habitat's catch
+  slice_max(total, n = top_n_lep, with_ties = FALSE) %>%
+  mutate(rank = row_number(),
+         present = paste0(n_present, "/", n_samples)) %>%
+  ungroup()
+
+top_by_habitat_lep %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
+
+#glmms
 lep_abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
   data = light_summary,
@@ -182,15 +204,29 @@ summary(lep_abund_5) # AIC: 181
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
+drop1(lep_abund_2, test = "Chisq") 
 drop1(lep_abund_3, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
+drop1(lep_abund_4, test = "Chisq") 
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
-lep_abund_3_emmeans <- emmeans(lep_abund_3, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+lep_abund_2_emmeans <- emmeans(lep_abund_1, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+lep_abund_2_emmeans
 
+
+lep_abund_3_emmeans <- emmeans(lep_abund_3, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 lep_abund_3_emmeans
+
+lep_abund_4_emmeans <- emmeans(lep_abund_4, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+lep_abund_4_emmeans
+
+# test whether these differences are statistically meaningful
+pairs(lep_abund_2_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 # test whether these differences are statistically meaningful
 pairs(lep_abund_3_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
+
+# test whether these differences are statistically meaningful
+pairs(lep_abund_4_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 
 #### RICHNESS ####
@@ -244,13 +280,29 @@ lep_richness_5 <- glmmTMB(
 summary(lep_richness_5) # 127
 
 
+lep_rich_null <- glmmTMB(
+  richness ~ 1 + (1|farm),
+  data = light_summary,
+  family = poisson()
+)
 
+summary(lep_rich_null) #121
+
+drop1(lep_richness_2, test = "Chisq")
 drop1(lep_richness_3, test = "Chisq")
-light_rich_emmeans <- emmeans(lep_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
-light_rich_emmeans
+drop1(lep_richness_4, test = "Chisq")
+
+light_rich_emmeans2 <- emmeans(lep_richness_2, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+light_rich_emmeans2
+
+light_rich_emmeans3 <- emmeans(lep_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+light_rich_emmeans3
+
+light_rich_emmeans4 <- emmeans(lep_richness_4, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+light_rich_emmeans4
 
 pairs(light_rich_emmeans, type = "response")
-# test: richness rises with the number of individuals caught. To check whether habitat
+# test: richness rises with the number of individuals caught. To check whether habitat - do i need this?
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:
 # "do habitats differ in the number of taxa, even when they've caught the same number of individuals?"
 lep_rich_ab <- glmmTMB(richness ~ habitat_type + log(abundance) + (1 | farm),
@@ -387,21 +439,20 @@ mv_pairwise <- anova(m_mv, bootID = perm_id, resamp = "pit.trap", test = "LR",
 mv_pairwise$pairwise.comp.table   # problem: this is giving all the same p-value which seems like a red flag
 
 
-
 ## 7. Which taxa drive the habitat effect? ##
 # p.uni = "adjusted" adds a test for every LTU, adjusted for multiple testing (slow)
-mv_uni <- anova(m_mv, bootID = perm_id, resamp = "pit.trap", test = "LR", p.uni = "adjusted")
+stopifnot(identical(make.names(colnames(light_comm)), colnames(mv_uni$uni.test)))
 
 taxa_contrib <- tibble(
-  LTU      = colnames(mv_uni$uni.test),
-  deviance = mv_uni$uni.test["habitat_type", ],        # each LTU's contribution to the habitat effect
+  LTU      = colnames(light_comm),
+  deviance = mv_uni$uni.test["habitat_type", ],
   p_adj    = mv_uni$uni.p["habitat_type", ]
 ) %>%
   mutate(pct_of_total = 100 * deviance / sum(deviance)) %>%
   arrange(desc(deviance)) %>%
-  mutate(cum_pct = cumsum(pct_of_total))
+  mutate(cum_pct = cumsum(pct_of_total))  # top contributors; often a handful explain most of the effect
 
-taxa_contrib %>% print(n = 20)   # top contributors; often a handful explain most of the effect
+taxa_contrib  # top contributors; often a handful explain most of the effect
 
 ## 8. Direction: which habitat has more of each top taxon? ##
 top_taxa <- taxa_contrib$LTU[1:10]
