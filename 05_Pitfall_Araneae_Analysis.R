@@ -190,6 +190,68 @@ aranea_emmeans
 # test whether these differences are statistically meaningful
 pairs(aranea_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
+#### ABUNDANCE with centered heights and canopy layers ####
+
+# centers height around the average of each hedgerow type, so 0 for native means the average height of native, etc.
+# fences and fields get 0 because they only have one height each
+pitfall_summary <- pitfall_summary %>%
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+pitfall_summary <- pitfall_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
+araneae_abund_6 <- glmmTMB(
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pitfall_summary, 
+  family = nbinom1()
+)
+summary(araneae_abund_6) # 278 - same as with the interaction
+
+res_abund <- simulateResiduals(araneae_abund_6)
+plot(res_abund)
+testDispersion(res_abund)
+
+araneae_abund_7 <- glmmTMB(
+  abundance ~ habitat_type + height_c + (1 | farm),
+  data = pitfall_summary, 
+  family = nbinom1()
+)
+
+summary(araneae_abund_7) #282
+
+araneae_abund_8 <- glmmTMB(
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pitfall_summary, 
+  family = nbinom1()
+)
+summary(araneae_abund_8) #284
+
+araneae_abund_9 <- glmmTMB(
+  abundance ~ habitat_type + layers_c + (1 | farm),
+  data = pitfall_summary, 
+  family = nbinom1()
+)
+summary(araneae_abund_9) #284
+
+
+drop1(araneae_abund_6, test = "Chisq")  
+
+aranea_emmeans_6 <- emmeans(araneae_abund_6, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+
+aranea_emmeans_6
+
 #### RICHNESS ####
 # Do some habitats have more kinds of invertebrates
 # Uses richness from the sample-level rule (sample summary).
@@ -236,15 +298,10 @@ araneae_richness_5 <- glmmTMB(
 
 summary(araneae_richness_5) # 91
 
+
 res_rich <- simulateResiduals(araneae_richness_1)
 plot(res_rich)
 testDispersion(res_rich)
-
-drop1(araneae_richness_1, test = "Chisq")
-araneae_rich_emmeans <- emmeans(araneae_richness_1, pairwise ~ habitat_type, type = "response", adjust = "holm") 
-araneae_rich_emmeans
-
-pairs(araneae_rich_emmeans, type = "response") 
 
 
 # test: richness rises with the number of individuals caught. To check whether habitat
@@ -266,6 +323,75 @@ pitfall_summary %>%
   scale_colour_manual(values = habitat_cols, guide = "none") +
   labs(x = "Habitat", y = NULL) +
   theme_bw()
+
+
+
+#### RICHNESS with centered heights and canopy layers ####
+
+## Note: only need to run this part if it wasnt run in abundance above ##
+# centers height around the average of each hedgerow type, so 0 for native means the average height of native, etc.
+# fences and fields get 0 because they only have one height each
+#pitfall_summary <- pitfall_summary %>%
+#  group_by(habitat_type) %>%
+#  mutate(height_c = mean_height - mean(mean_height)) %>%
+#  ungroup() %>%
+#  mutate(
+#    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+#    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+#  )
+
+#pitfall_summary <- pitfall_summary %>%
+#  group_by(habitat_type) %>%
+#  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+#  ungroup() %>%
+#  mutate(
+#    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+#    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+#  )
+
+araneae_rich_6 <- glmmTMB(
+  richness ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pitfall_summary, 
+  family = genpois()
+)
+summary(araneae_rich_6) # 95- same as with the interaction
+
+res_abund <- simulateResiduals(araneae_rich_6)
+plot(res_abund)
+testDispersion(res_abund)
+
+araneae_rich_7 <- glmmTMB(
+  richness ~ habitat_type + height_c + (1 | farm),
+  data = pitfall_summary, 
+  family = genpois()
+)
+
+summary(araneae_rich_7) # 93
+
+araneae_rich_8 <- glmmTMB(
+  richness ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pitfall_summary, 
+  family = genpois()
+)
+summary(araneae_rich_8) # 92
+
+araneae_rich_9 <- glmmTMB(
+  richness ~ habitat_type + layers_c + (1 | farm),
+  data = pitfall_summary, 
+  family = genpois()
+)
+summary(araneae_rich_9) # 91
+
+anova(araneae_richness_1, araneae_rich_9)
+
+drop1(araneae_rich_9, test = "Chisq")  
+
+aranea_rich_emmeans_1 <- emmeans(araneae_richness_1, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_rich_emmeans_1
+
+aranea_rich_emmeans_9<- emmeans(araneae_rich_9, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_rich_emmeans_9
+
 
 
 #### COMMUNITY COMPOSITION ####

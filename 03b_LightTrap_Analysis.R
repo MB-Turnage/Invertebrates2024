@@ -159,6 +159,71 @@ light_abund_3_emmeans
 # test whether these differences are statistically meaningful
 pairs(light_abund_3_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
+#### ABUNDANCE with centered heights and canopy layers ####
+# centers height around the average of each hedgerow type, so 0 for native means the average height of native, etc.
+# fences and fields get 0 because they only have one height each
+light_summary <- light_summary %>% 
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+light_summary <- light_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
+light_abund_6 <- glmmTMB(
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = light_summary, 
+  family = nbinom1()
+)
+summary(light_abund_6) # 245 - same as with the interaction
+
+res_abund <- simulateResiduals(light_abund_8)
+plot(res_abund)
+testDispersion(res_abund)
+
+light_abund_7 <- glmmTMB(
+  abundance ~ habitat_type + height_c + (1 | farm),
+  data = light_summary, 
+  family = nbinom1()
+)
+summary(light_abund_7) # 249
+
+light_abund_8 <- glmmTMB(
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = light_summary, 
+  family = nbinom2()
+)
+summary(light_abund_8) # 239
+
+light_abund_9 <- glmmTMB(
+  abundance ~ habitat_type + layers_c + (1 | farm),
+  data = light_summary, 
+  family = nbinom2()
+)
+summary(light_abund_9) # 256
+
+drop1(light_abund_3, test = "Chisq")  
+drop1(light_abund_6, test = "Chisq") 
+drop1(light_abund_8, test = "Chisq") 
+
+aranea_emmeans_3 <- emmeans(light_abund_3, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_emmeans_3
+
+aranea_emmeans_6 <- emmeans(light_abund_6, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_emmeans_6
+
+aranea_emmeans_8 <- emmeans(light_abund_8, pairwise ~ habitat_type, type = "response") # adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
+aranea_emmeans_8
 
 #### RICHNESS ####
 # Do some habitats have more kinds of invertebrates
@@ -211,15 +276,51 @@ light_richness_5 <- glmmTMB(
 
 summary(light_richness_5) # 157
 
+light_richness_6 <- glmmTMB(
+  richness ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = light_summary, 
+  family = poisson()
+)
+summary(light_richness_6) # 149 - same as with the interaction
+
+res_abund <- simulateResiduals(light_richness_6)
+plot(res_abund)
+testDispersion(res_abund)
+
+light_richness_7 <- glmmTMB(
+  richness ~ habitat_type + height_c + (1 | farm),
+  data = light_summary, 
+  family = poisson()
+)
+summary(light_richness_7) # 151
+
+light_richness_8 <- glmmTMB(
+  richness ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = light_summary, 
+  family = poisson()
+)
+summary(light_richness_8) # 145
+
+light_richness_9 <- glmmTMB(
+  richness ~ habitat_type + layers_c + (1 | farm),
+  data = light_summary, 
+  family = poisson()
+)
+summary(light_richness_9) # 157
+
+
 drop1(light_richness_3, test = "Chisq")
-
 drop1(light_richness_4, test = "Chisq")
+drop1(light_richness_6, test = "Chisq")
+drop1(light_richness_7, test = "Chisq")
+drop1(light_richness_8, test = "Chisq")
+drop1(light_richness_9, test = "Chisq")
 
-light_rich_emmeans <- emmeans(light_richness_3, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+light_rich_emmeans <- emmeans(light_richness_6, pairwise ~ habitat_type, type = "response")# adjust = "holm") 
 light_rich_emmeans
-pairs(light_rich_emmeans, type = "response")
 
-light_rich_emmeans2 <- emmeans(light_richness_4, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+
+light_rich_emmeans2 <- emmeans(light_richness_8, pairwise ~ habitat_type, type = "response") # adjust = "holm") 
 light_rich_emmeans2
 pairs(light_rich_emmeans2, type = "response")
 
@@ -404,6 +505,8 @@ mv_pairwise$pairwise.comp.table
 
 ## 7. Which taxa drive the habitat effect? ##
 # p.uni = "adjusted" adds a test for every LTU, adjusted for multiple testing (slow)
+mv_uni <- anova(m_mv, bootID = perm_id, resamp = "pit.trap", test = "LR", p.uni = "adjusted")
+
 # mvabund converts names like "notagonum submetallicum" to "notagonum.submetallicum";
 # columns stay in the same order, so take the original names from light_comm
 stopifnot(identical(make.names(colnames(light_comm)), colnames(mv_uni$uni.test)))
@@ -433,5 +536,179 @@ light_comm %>%
 
 ## 9. Save ##
 write.csv(taxa_contrib, file.path(code_dir, "pan_mvabund_taxa_contributions.csv"), row.names = FALSE)
+
+#### DIVERSITY (Shannon and Simpson) ####
+# Uses pitfall_comm (main no-coarse matrix, raw counts - NOT square-root transformed;
+# diversity indices need the real proportions) and pitfall_meta from the composition section.
+
+
+## 1. Calculate the indices for each sample ##
+# shannon_H     = Shannon index H
+# gini_simpson  = 1 - Simpson's D: probability two random individuals are DIFFERENT taxa (0-1)
+# hill1         = exp(H)             -> "effective number of taxa", Shannon version
+# hill2         = 1 / Simpson's D    -> "effective number of taxa", Simpson version (inverse Simpson)
+# Hill numbers are in units of taxa, so they sit on the same scale as richness:
+#   richness (q = 0) >= hill1 (q = 1) >= hill2 (q = 2). The gap shows how uneven the sample is.
+
+diversity_tbl <- light_meta %>%
+  mutate(sample       = rownames(light_comm),
+         shannon_H    = diversity(light_comm, index = "shannon"),
+         gini_simpson = diversity(light_comm, index = "simpson"),
+         hill2        = diversity(light_comm, index = "invsimpson"),
+         hill1        = exp(shannon_H)) %>%
+  left_join(light_summary %>%
+              select(farm, habitat_type, richness, abundance, height_c, height_native, height_nonnative, layers_native, layers_nonnative, layers_c),
+            by = c("farm", "habitat_type"))
+
+# Sanity checks
+stopifnot(all(diversity_tbl$hill2 <= diversity_tbl$hill1 + 1e-9),
+          all(diversity_tbl$hill1 <= diversity_tbl$richness + 1e-9))
+summary(diversity_tbl[, c("richness", "hill1", "hill2", "shannon_H", "gini_simpson")])
+
+## 2. Models ##
+# Hill numbers are positive and right-skewed, so they are modelled on the log scale
+# (Gaussian mixed model of log(hill)). Farm as a random effect, as before.
+# emmeans back-transforms automatically, so results come out as ratios between habitats.
+
+# Shannon (Hill 1)
+shannon1 <- glmmTMB(
+  log(hill1) ~ habitat_type + (1 | farm),   # family defaults to gaussian
+  data = diversity_tbl)
+
+summary(shannon1) # AIC: 39
+
+shannon2 <- glmmTMB(
+  log(hill1) ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon2) # 38
+
+shannon3 <- glmmTMB(
+  log(hill1) ~ habitat_type + height_c + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon3) # 41
+
+shannon4 <- glmmTMB(
+  log(hill1) ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon4) # 38
+
+shannon5 <- glmmTMB(
+  log(hill1) ~ habitat_type + layers_c + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon5) # 41
+
+res_hill1 <- simulateResiduals(shannon2)
+plot(res_hill1)
+testDispersion(res_hill1)
+
+drop1(shannon2, test = "Chisq")
+shannon2_emmeans <- emmeans(shannon2, pairwise ~ habitat_type, type = "response") 
+shannon2_emmeans
+
+drop1(shannon4, test = "Chisq")
+shannon4_emmeans <- emmeans(shannon4, pairwise ~ habitat_type, type = "response") 
+shannon4_emmeans
+
+# Simpson (Hill 2)
+simpson1 <- glmmTMB(
+  log(hill2) ~ habitat_type + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson1) # AIC: 31
+
+simpson2 <- glmmTMB(
+  log(hill2) ~ habitat_type + height_nonnative + height_native + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson2) # AIC: 31
+
+simpson3 <- glmmTMB(
+  log(hill2) ~ habitat_type + height_c + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson3) # AIC: 33
+
+simpson4 <- glmmTMB(
+  log(hill2) ~ habitat_type + layers_nonnative + layers_native + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson4) # AIC: 29
+
+simpson5 <- glmmTMB(
+  log(hill2) ~ habitat_type + layers_c + (1 | farm),
+  data = diversity_tbl)
+
+summary(simpson5) # AIC: 31
+
+res_hill2 <- simulateResiduals(simpson4)
+plot(res_hill2)
+testDispersion(res_hill2)
+
+drop1(simpson2, test = "Chisq")
+drop1(simpson4, test = "Chisq")
+
+simpson1_emmeans <- emmeans(simpson4, pairwise ~ habitat_type, type = "response")
+simpson1_emmeans
+
+
+## 3. Optional: allow for catch size ##
+# Shannon is somewhat sensitive to how many individuals were caught; Simpson much less so.
+# As with richness, adding log(abundance) asks: do habitats differ at the same catch size?
+shannon_ab <- glmmTMB(log(hill1) ~ habitat_type + log(abundance) + (1 | farm), data = diversity_tbl)
+summary(shannon_ab)
+drop1(shannon_ab, test = "Chisq")
+
+simpson_ab <- glmmTMB(log(hill2) ~ habitat_type + log(abundance) + (1 | farm), data = diversity_tbl)
+summary(simpson_ab)
+drop1(simpson_ab, test = "Chisq")
+
+## 4. Optional: if you prefer to report the raw Shannon index H instead of Hill 1 ##
+# H is roughly symmetric, so it can be modelled directly
+# m_H <- glmmTMB(shannon_H ~ habitat_type + (1 | farm), data = diversity_tbl)
+# plot(simulateResiduals(m_H)); drop1(m_H, test = "Chisq")
+# emmeans(m_H, pairwise ~ habitat_type, adjust = "holm")   # differences in H, not ratios
+
+## 5. Sensitivity: without the 5-individual sample ##
+# Diversity from a very small catch is mostly chance
+small_sample <- diversity_tbl$sample[which.min(diversity_tbl$abundance)]
+small_sample
+m_hill1_noout <- update(shannon1, data = filter(diversity_tbl, sample != small_sample))
+m_hill2_noout <- update(simpson1, data = filter(diversity_tbl, sample != small_sample))
+drop1(m_hill1_noout, test = "Chisq")
+drop1(m_hill2_noout, test = "Chisq")
+
+## 6. Plot: richness, Shannon and Simpson side by side (all in units of taxa) ##
+diversity_tbl %>%
+  select(habitat_type, richness, hill1, hill2) %>%
+  pivot_longer(-habitat_type, names_to = "index", values_to = "value") %>%
+  mutate(index = factor(index, levels = c("richness", "hill1", "hill2"),
+                        labels = c("Richness (q = 0)", "Shannon diversity (q = 1)",
+                                   "Simpson diversity (q = 2)"))) %>%
+  ggplot(aes(habitat_type, value, colour = habitat_type)) +
+  geom_boxplot(outlier.shape = NA) +
+  geom_jitter(width = 0.15, size = 2) +
+  facet_wrap(~ index, scales = "free_y") +
+  scale_colour_manual(values = habitat_cols, guide = "none") +
+  labs(x = "Habitat", y = "Effective number of taxa") +
+  theme_bw()
+
+## 7. Save ##
+write.csv(diversity_tbl, file.path(code_dir, "pitfall_diversity2.csv"), row.names = FALSE)
+
+
+
+
+
+
+
+# next: 
+
+# consider individual group models (coleoptera, etc)
+# write up casually the results and what they mean
+# and/or run pan and light traps
 
 
