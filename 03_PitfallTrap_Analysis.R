@@ -91,6 +91,30 @@ top_by_habitat <- pitfall_matrix %>%
 
 top_by_habitat %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
 
+pitfall_summary <- pitfall_summary %>%
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+pitfall_summary <- pitfall_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
+
+# total abundance
+sum(pitfall_summary$abundance)
+
+
+
 # without hedgerow metrics
 abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
@@ -107,6 +131,14 @@ abund_2 <- glmmTMB(
 
 summary(abund_2) # AIC: 401
 
+#alt interaction model
+abund_2a <- glmmTMB(
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pitfall_summary,
+  family = nbinom1())
+
+summary(abund_2a) # AIC: 401
+
 # without interaction
 abund_3 <- glmmTMB(
   abundance ~ habitat_type + mean_height + (1 | farm),
@@ -114,7 +146,16 @@ abund_3 <- glmmTMB(
   family = nbinom1()
 )
 
-summary(abund_3) # AIC: 400 - best fit
+summary(abund_3) # AIC: 400 - best fit - different results than 3a - ask Sara
+
+# without interaction
+abund_3a <- glmmTMB(
+  abundance ~ habitat_type + height_c + (1 | farm),
+  data = pitfall_summary,
+  family = nbinom1()
+)
+
+summary(abund_3a) # AIC: 400 
 
 # with interaction with btw habitat type and canopy layers
 abund_4 <- glmmTMB(
@@ -124,16 +165,30 @@ abund_4 <- glmmTMB(
 
 summary(abund_4) # AIC: 406
 
-# without interaction with btw habitat type and canopy layers
+# with interaction with btw habitat type and canopy layers
+abund_4a <- glmmTMB(
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pitfall_summary,
+  family = nbinom1())
+
+summary(abund_4a) # AIC: 406
+
 abund_5 <- glmmTMB(
-  abundance ~ habitat_type + mean_canopy_layers + (1 | farm),
+  abundance ~ habitat_type + layers_c + (1 | farm),
   data = pitfall_summary,
   family = nbinom1())
 
 summary(abund_5) # AIC: 405
 
+abund_null <- glmmTMB(
+  abundance ~ 1 + (1 | farm),
+  data = pitfall_summary,
+  family = nbinom1())
+
+summary(abund_null) # AIC: 411
+
 # Residual checks - look for: no pattern in plots, non-significant dispersion/outlier tests
-res_abund <- simulateResiduals(abund_3)
+res_abund <- simulateResiduals(abund_2a)
 plot(res_abund)
 testDispersion(res_abund) # looks good
 
@@ -171,6 +226,13 @@ richness_2 <- glmmTMB(
 
 summary(richness_2) # 173
 
+richness_2a <- glmmTMB(
+  richness ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pitfall_summary,
+  family = genpois())
+
+summary(richness_2a) # 173
+
 # without interaction with btw habitat type and height
 richness_3 <- glmmTMB(
   richness ~ habitat_type + mean_height + (1 | farm),
@@ -178,6 +240,13 @@ richness_3 <- glmmTMB(
   family = genpois())
 
 summary(richness_3) # 174
+
+richness_3a <- glmmTMB(
+  richness ~ habitat_type + height_c + (1 | farm),
+  data = pitfall_summary,
+  family = genpois())
+
+summary(richness_3a) # 174
 
 # with interaction with btw habitat type and canopy
 richness_4 <- glmmTMB(
@@ -187,6 +256,13 @@ richness_4 <- glmmTMB(
 
 summary(richness_4) # 178
 
+richness_4a <- glmmTMB(
+  richness ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pitfall_summary,
+  family = genpois())
+
+summary(richness_4a) # 178
+
 # without interaction with btw habitat type and canopy
 richness_5 <- glmmTMB(
   richness ~ habitat_type + mean_canopy_layers + (1 | farm),
@@ -194,6 +270,21 @@ richness_5 <- glmmTMB(
   family = genpois())
 
 summary(richness_5) # 176
+
+richness_5a <- glmmTMB(
+  richness ~ habitat_type + layers_c + (1 | farm),
+  data = pitfall_summary,
+  family = genpois())
+
+summary(richness_5a) # 176
+
+richness_null <- glmmTMB(
+  richness ~ 1 + (1 | farm),
+  data = pitfall_summary,
+  family = genpois())
+
+summary(richness_null) # 181
+
 
 res_rich <- simulateResiduals(richness_1)
 plot(res_rich)
@@ -493,11 +584,23 @@ shannon2 <- glmmTMB(
 
 summary(shannon2) # 22
 
+shannon2a <- glmmTMB(
+  log(hill1) ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon2a) # 22
+
 shannon3 <- glmmTMB(
   log(hill1) ~ habitat_type + mean_height + (1 | farm),
   data = diversity_tbl)
 
 summary(shannon3) # 24
+
+shannon_null <- glmmTMB(
+  log(hill1) ~ 1 + (1 | farm),
+  data = diversity_tbl)
+
+summary(shannon_null) # 28
 
 res_hill1 <- simulateResiduals(shannon1)
 plot(res_hill1)

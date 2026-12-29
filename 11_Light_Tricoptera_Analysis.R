@@ -156,6 +156,25 @@ top_by_habitat_tri <- light_matrix %>%
 
 top_by_habitat_tri %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
 
+# adding in hedgerow specific average variables to use in place of the interaction term
+light_summary <- light_summary %>%
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+light_summary <- light_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
 #glmms
 tri_abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
@@ -171,15 +190,15 @@ testDispersion(res_abund) # looks good
 
 # with interaction with btw habitat type and height
 tri_abund_2 <- glmmTMB(
-  abundance ~ habitat_type * mean_height + (1 | farm),
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
   data = light_summary,
   family = nbinom1())
 
-summary(tri_abund_2) # AIC: 178
+summary(tri_abund_2) # AIC: 178 - best fit
 
 # without interaction
 tri_abund_3 <- glmmTMB(
-  abundance ~ habitat_type + mean_height + (1 | farm),
+  abundance ~ habitat_type + height_c + (1 | farm),
   data = light_summary,
   family = nbinom1()
 )
@@ -188,7 +207,7 @@ summary(tri_abund_3) # AIC: 184
 
 # with interaction with btw habitat type and height
 tri_abund_4 <- glmmTMB(
-  abundance ~ habitat_type * mean_canopy_layers + (1 | farm),
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
   data = light_summary,
   family = nbinom1())
 
@@ -196,7 +215,7 @@ summary(tri_abund_4) # AIC: 179
 
 # with interaction with btw habitat type and height
 tri_abund_5 <- glmmTMB(
-  abundance ~ habitat_type + mean_canopy_layers + (1 | farm),
+  abundance ~ habitat_type + layers_c + (1 | farm),
   data = light_summary,
   family = nbinom1())
 
@@ -204,24 +223,22 @@ summary(tri_abund_5) # AIC: 187
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
+tri_abund_null <- glmmTMB(
+  abundance ~ 1 + (1 | farm),
+  data = light_summary,
+  family = nbinom1())
+
+summary(tri_abund_null) # AIC: 180
+
 
 drop1(tri_abund_2, test = "Chisq")                   # refits model using abundance ~ 1 + (1 | farm), compares how well the two models fit
-drop1(tri_abund_3, test = "Chisq") 
-drop1(tri_abund_4, test = "Chisq") 
 
 # Pairwise habitat comparisons, back on the count scale, Holm-adjusted
 tri_abund_2_emmeans <- emmeans(tri_abund_2, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
 tri_abund_2_emmeans
 
-tri_abund_4_emmeans <- emmeans(tri_abund_4, pairwise ~ habitat_type, type = "response", adjust = "holm")  # holm adjusts for 6 pairwise tests being done at once, if I took out the adjust command I would get Tukey - that is the emmeans default
-tri_abund_4_emmeans
 
 
-# test whether these differences are statistically meaningful
-pairs(tri_abund_2_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
-
-# test whether these differences are statistically meaningful
-pairs(tri_abund_4_emmeans, type = "response") # adjust = "none")  # remove the adjust part if I want the Tukey method
 
 
 

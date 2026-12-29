@@ -134,6 +134,24 @@ sum(colSums(pan_matrix[, taxa_cols]) == 0)   # LTUs with zero total; should be 0
 # Uses ALL individuals (from the sample summary), not the composition matrix.
 # Negative binomial because insect counts are usually overdispersed. - checked and it was
 # Farm as a random effect: samples on the same farm are not independent.
+pan_summary <- pan_summary %>% 
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+pan_summary <- pan_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
 
 hymen_abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
@@ -155,6 +173,13 @@ hymen_abund_2 <- glmmTMB(
 
 summary(hymen_abund_2) # AIC: 294
 
+hymen_abund_2a <- glmmTMB(
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(hymen_abund_2a) # AIC: 294
+
 # without interaction
 hymen_abund_3 <- glmmTMB(
   abundance ~ habitat_type + mean_height + (1 | farm),
@@ -163,6 +188,14 @@ hymen_abund_3 <- glmmTMB(
 )
 
 summary(hymen_abund_3) # AIC: 310 - best fit without interaction, using this in results for now
+
+hymen_abund_3a <- glmmTMB(
+  abundance ~ habitat_type + height_c + (1 | farm),
+  data = pan_summary,
+  family = nbinom2()
+)
+
+summary(hymen_abund_3a)
 
 res_abund <- simulateResiduals(diptera_abund_3)
 plot(res_abund)
@@ -175,7 +208,14 @@ hymen_abund_4 <- glmmTMB(
   data = pan_summary,
   family = nbinom2())
 
-summary(hymen_abund_4) # AIC: 302 - looks off
+summary(hymen_abund_4) # AIC: 302 
+
+hymen_abund_4a <- glmmTMB(
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(hymen_abund_4a) # 302
 
 # with interaction with btw habitat type and height
 hymen_abund_5 <- glmmTMB(
@@ -184,6 +224,21 @@ hymen_abund_5 <- glmmTMB(
   family = nbinom2())
 
 summary(hymen_abund_5) # AIC: 318
+
+hymen_abund_5a <- glmmTMB(
+  abundance ~ habitat_type + layers_c + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(hymen_abund_5a) #318
+
+hymen_abund_null <- glmmTMB(
+  abundance ~ 1 + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(hymen_abund_null) # 313
+
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 

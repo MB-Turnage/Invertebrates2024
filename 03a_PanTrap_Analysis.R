@@ -90,6 +90,25 @@ top_by_habitat_pan <- pan_matrix %>%
 
 top_by_habitat_pan %>% select(habitat_type, rank, taxon, total, pct, present) %>% print(n = Inf)
 
+pan_summary <- pan_summary %>% 
+  group_by(habitat_type) %>%
+  mutate(height_c = mean_height - mean(mean_height)) %>%
+  ungroup() %>%
+  mutate(
+    height_native    = ifelse(habitat_type == "Native",    height_c, 0),
+    height_nonnative = ifelse(habitat_type == "NonNative", height_c, 0)
+  )
+
+pan_summary <- pan_summary %>%
+  group_by(habitat_type) %>%
+  mutate(layers_c = mean_canopy_layers - mean(mean_canopy_layers)) %>%
+  ungroup() %>%
+  mutate(
+    layers_native    = ifelse(habitat_type == "Native",    layers_c, 0),
+    layers_nonnative = ifelse(habitat_type == "NonNative", layers_c, 0)
+  )
+
+
 # without hedgerow metrics
 pan_abund_1 <- glmmTMB(
   abundance ~ habitat_type + (1 | farm),
@@ -115,6 +134,13 @@ pan_abund_2 <- glmmTMB(
 
 summary(pan_abund_2) # AIC: 389 - best fit but not sure about the interaction
 
+pan_abund_2a <- glmmTMB(
+  abundance ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(pan_abund_2a) # 389
+
 # without interaction
 pan_abund_3 <- glmmTMB(
   abundance ~ habitat_type + mean_height + (1 | farm),
@@ -123,6 +149,14 @@ pan_abund_3 <- glmmTMB(
 )
 
 summary(pan_abund_3) # AIC: 395 - best fit without interaction, using this in results for now
+
+pan_abund_3a <- glmmTMB(
+  abundance ~ habitat_type + height_c + (1 | farm),
+  data = pan_summary,
+  family = nbinom2()
+)
+
+summary(pan_abund_3a) # 395
 
 res_abund <- simulateResiduals(pan_abund_3)
 plot(res_abund)
@@ -137,6 +171,13 @@ pan_abund_4 <- glmmTMB(
 
 summary(pan_abund_4) # AIC: 390
 
+pan_abund_4a <- glmmTMB(
+  abundance ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(pan_abund_4a) # AIC: 390
+
 # with interaction with btw habitat type and height
 pan_abund_5 <- glmmTMB(
   abundance ~ habitat_type + mean_canopy_layers + (1 | farm),
@@ -144,6 +185,21 @@ pan_abund_5 <- glmmTMB(
   family = nbinom2())
 
 summary(pan_abund_5) # AIC: 401
+
+pan_abund_5a <- glmmTMB(
+  abundance ~ habitat_type + layers_c + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(pan_abund_5a) # AIC: 401
+
+
+pan_abund_null <- glmmTMB(
+  abundance ~ 1 + (1 | farm),
+  data = pan_summary,
+  family = nbinom2())
+
+summary(pan_abund_null) # 398
 
 # Overall habitat effect (likelihood ratio test: model with vs without habitat)
 
@@ -186,12 +242,27 @@ pan_richness_2 <- glmmTMB(
 summary(pan_richness_2) # 119
 
 # with interaction with btw habitat type and height
+pan_richness_2a <- glmmTMB(
+  richness ~ habitat_type + height_native + height_nonnative + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_2a) # 119
+
+# with interaction with btw habitat type and height
 pan_richness_3 <- glmmTMB(
   richness ~ habitat_type + mean_height + (1 | farm),
   data = pan_summary,
   family = genpois())
 
 summary(pan_richness_3) # 118
+
+pan_richness_3a <- glmmTMB(
+  richness ~ habitat_type + height_c + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_3a) # 118
 
 # with interaction with btw habitat type and height
 pan_richness_4 <- glmmTMB(
@@ -201,6 +272,13 @@ pan_richness_4 <- glmmTMB(
 
 summary(pan_richness_4) # 118
 
+pan_richness_4a <- glmmTMB(
+  richness ~ habitat_type + layers_native + layers_nonnative + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_4a) # 118
+
 # with interaction with btw habitat type and height
 pan_richness_5 <- glmmTMB(
   richness ~ habitat_type + mean_canopy_layers + (1 | farm),
@@ -209,12 +287,26 @@ pan_richness_5 <- glmmTMB(
 
 summary(pan_richness_5) # 117 
 
+pan_richness_5a <- glmmTMB(
+  richness ~ habitat_type + layers_c + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_5a)
+
+pan_richness_null <- glmmTMB(
+  richness ~ 1 + (1 | farm),
+  data = pan_summary,
+  family = genpois())
+
+summary(pan_richness_null) #112
+
 res_rich <- simulateResiduals(pan_richness_3)
 plot(res_rich)
 testDispersion(res_rich)
 
 drop1(pan_richness_5, test = "Chisq")
-emmeans(pan_richness_5, pairwise ~ habitat_type, type = "response", adjust = "holm") 
+emmeans(pan_richness_5, pairwise ~ habitat_type, type = "response") # adjust = "holm") 
 
 # test: richness rises with the number of individuals caught. To check whether habitat
 # differences in richness are just differences in catch size, add log(abundance) as a covariate:

@@ -601,6 +601,13 @@ shannon5 <- glmmTMB(
 
 summary(shannon5) # 41
 
+shannon_null <- glmmTMB(
+  log(hill1) ~ 1 + (1 | farm),
+  data = diversity_tbl)
+
+jsummary(shannon_null) # 41
+
+
 res_hill1 <- simulateResiduals(shannon2)
 plot(res_hill1)
 testDispersion(res_hill1)
